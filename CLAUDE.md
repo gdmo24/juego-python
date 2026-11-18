@@ -22,6 +22,13 @@ pip install pygame
 python main.py
 ```
 
+En este equipo (Windows) `pip install pygame` da error: se usa **pygame-ce** y el lanzador `py`:
+
+```powershell
+py -m pip install pygame-ce
+py .\main.py
+```
+
 ## Convenciones
 
 - Seguir PEP 8 en el código nuevo.
