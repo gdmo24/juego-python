@@ -24,6 +24,8 @@ Juego arcade 2D desarrollado en Python con [Pygame](https://www.pygame.org/). Ac
 - **Power-ups** cada 8 s: velocidad temporal (S), vida extra (L) o escudo de invulnerabilidad (I).
 - **Game Over** cuando todos los jugadores activos se quedan sin vidas.
 - **Reinicio** de la partida con la tecla R tras el Game Over.
+- **Fondo espacial en movimiento**: una imagen repetida en baldosas que baja poco a poco (se congela en pausa y en Game Over).
+- **Música de fondo** en bucle: se pausa con ESC, se apaga al perder, vuelve a empezar al reiniciar y se silencia con M.
 - Configuración centralizada en `config.py` (tamaño, FPS, colores, velocidades, frecuencia de aparición).
 
 ## Estructura
@@ -36,6 +38,9 @@ Juego arcade 2D desarrollado en Python con [Pygame](https://www.pygame.org/). Ac
 | `obstacle.py`  | Clase `Obstacle`: creación aleatoria, caída y dibujado. |
 | `powerup.py`   | Clase `PowerUp`: objetos especiales y sus efectos.      |
 | `scores.py`    | Lectura y guardado de récords en `scores.txt`.          |
+| `assets.py`    | Búsqueda y carga de imágenes y sonidos de `assets/`.    |
+| `background.py`| Clase `Background`: fondo espacial en movimiento.       |
+| `music.py`     | Clase `Music`: música de fondo en bucle.                |
 
 ## Requisitos e instalación
 
@@ -58,6 +63,7 @@ python main.py
 | Velocidad + / −        | + / −     | —         |
 | Elegir jugadores (inicio) | 1 / 2  | —         |
 | Escribir nombre (fin)  | Teclado + ENTER | — |
+| Silenciar música       | M         | M         |
 | Salir                  | Cerrar ventana | |
 
 ## Retos

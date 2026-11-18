@@ -4,12 +4,21 @@ from player import Player
 from obstacle import Obstacle
 from powerup import PowerUp
 from scores import top_scores, save_score
+from background import Background
+from music import Music
 
 # Inicializa Pygame
 pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Moving Player Game")
 clock = pygame.time.Clock()
+
+# Fondo espacial en movimiento (se crea después de set_mode porque carga una imagen)
+background = Background()
+
+# Música de fondo: empieza ya en la pantalla de selección de jugadores
+music = Music()
+music.play()
 
 # Crea el objeto del jugador
 player = Player(375, 530)
@@ -50,6 +59,9 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        # M silencia o recupera la música en cualquier momento (menos al escribir el nombre, donde M es una letra)
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_m and not entering_name:
+            music.toggle_mute()
         # Pantalla de selección del número de jugadores: solo se aceptan las teclas 1 y 2
         elif selecting_players:
             if event.type == pygame.KEYDOWN and event.unicode in ("1", "2"):
@@ -74,6 +86,10 @@ while running:
         # Activa o quita la pausa con ESC (solo mientras la partida sigue en marcha)
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE and not game_over:
             paused = not paused
+            if paused:
+                music.pause()
+            else:
+                music.resume()
         # Cambia la velocidad del jugador 1 con + y - (KEYDOWN se dispara una vez por pulsación)
         elif event.type == pygame.KEYDOWN and not game_over and not paused:
             if event.key in (pygame.K_PLUS, pygame.K_KP_PLUS) or event.unicode == "+":
@@ -93,6 +109,7 @@ while running:
             survival_time = 0
             game_over = False
             selecting_players = True  # Los temporizadores se reinician al elegir el nuevo número de jugadores
+            music.play()  # La canción vuelve a empezar desde el principio
 
     if not selecting_players and not game_over and not paused:
         game_time += dt  # Avanza el reloj de partida solo mientras se juega
@@ -147,6 +164,7 @@ while running:
         # La partida termina cuando todos los jugadores activos se quedan sin vidas
         if not any(p.is_alive() for p in active_players):
             game_over = True
+            music.stop()  # La música se apaga poco a poco al perder
             entering_name = True  # Pide el nombre del jugador antes de permitir reiniciar
             player_name = ""
 
@@ -167,7 +185,10 @@ while running:
         if num_players == 2 and player2.is_alive():
             player2.moveWASD()  # Actualiza la posición del segundo jugador
 
-    screen.fill(BACKGROUND_COLOR)  # Rellena el fondo con BACKGROUND_COLOR
+    # El fondo se mueve en el menú y durante la partida; se congela en pausa y en game over
+    if not game_over and not paused:
+        background.move()
+    background.draw(screen)  # Se dibuja lo primero para que todo lo demás quede encima
 
     # Pantalla de selección del número de jugadores
     if selecting_players:

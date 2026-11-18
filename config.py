@@ -3,6 +3,13 @@ WIDTH = 800
 HEIGHT = 600
 FPS = 60
 BACKGROUND_COLOR = (0, 0, 0)  # Fondo negro
+BACKGROUND_IMAGE = "black.png"  # Imagen del fondo en movimiento (también: blue, darkPurple, black)
+BACKGROUND_SPEED = 1  # Píxeles que baja el fondo en cada fotograma
+
+# Música de fondo
+MUSIC_FILE = "space_loop.wav"  # Canción en bucle (está en assets/Music)
+MUSIC_VOLUME = 0.5  # Volumen de la música, de 0.0 a 1.0
+MUSIC_FADE_TIME = 1000  # Milisegundos que tarda la música en aparecer o apagarse
 PLAYER_COLOR = (60, 140, 255)  # Jugador azul
 PLAYER_COLOR2 = (255, 140, 60)  # Jugador naranja
 PLAYER_SPEED = 6  # Velocidad de movimiento del jugador
