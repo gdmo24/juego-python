@@ -5,82 +5,82 @@ from obstacle import Obstacle
 from powerup import PowerUp
 from scores import top_scores, save_score
 
-# Initialize Pygame
+# Inicializa Pygame
 pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Moving Player Game")
 clock = pygame.time.Clock()
 
-# Create a player object
+# Crea el objeto del jugador
 player = Player(375, 530)
-player2 = Player(100, 100, PLAYER_COLOR2,2)  # Create a second player object
+player2 = Player(100, 100, PLAYER_COLOR2,2, PLAYER_IMAGE2)  # Crea el objeto del segundo jugador
 
-selecting_players = True  # The game starts on the player count selection screen
-num_players = 1  # Number of players chosen in the selection screen (1 or 2)
-active_players = []  # Players taking part in the current game
+selecting_players = True  # El juego empieza en la pantalla de selección del número de jugadores
+num_players = 1  # Número de jugadores elegido en la pantalla de selección (1 o 2)
+active_players = []  # Jugadores que participan en la partida actual
 
-obstacles = [] # List to store obstacles
-powerups = []  # List to store the power-ups falling on screen
+obstacles = [] # Lista para guardar los obstáculos
+powerups = []  # Lista para guardar los power-ups que caen por la pantalla
 
-# Game clock: milliseconds of real play. It only advances while the game is running,
-# so pauses, menus and the game over screen never count towards any timer.
+# Reloj de partida: milisegundos de juego real. Solo avanza mientras se juega,
+# así que las pausas, los menús y la pantalla de game over no cuentan para ningún temporizador.
 game_time = 0
-last_obstacle_spawn_time = 0  # Game time when the last obstacle was spawned
-last_powerup_spawn_time = 0  # Game time when the last power-up was spawned
+last_obstacle_spawn_time = 0  # Tiempo de partida en que apareció el último obstáculo
+last_powerup_spawn_time = 0  # Tiempo de partida en que apareció el último power-up
 
-score = 0  # Initialize the score
-best_scores = top_scores()  # Top scores read from scores.txt when the game starts
-high_score = best_scores[0][1] if best_scores else 0  # Best score ever saved (kept across restarts)
-game_over = False  # Initialize the game over state
-paused = False  # Initialize the pause state
-entering_name = False  # True while the player types their name after a game over
-player_name = ""  # Name being typed
+score = 0  # Inicializa la puntuación
+best_scores = top_scores()  # Mejores puntuaciones leídas de scores.txt al empezar el juego
+high_score = best_scores[0][1] if best_scores else 0  # Mejor puntuación guardada (se mantiene entre reinicios)
+game_over = False  # Inicializa el estado de game over
+paused = False  # Inicializa el estado de pausa
+entering_name = False  # True mientras el jugador escribe su nombre tras un game over
+player_name = ""  # Nombre que se está escribiendo
 
-survival_time = 0  # Seconds the players have survived
+survival_time = 0  # Segundos que han sobrevivido los jugadores
 
 font = pygame.font.Font(None, 36)
-small_font = pygame.font.Font(None, 26)  # Used for the power-up letters and effect timers
+small_font = pygame.font.Font(None, 26)  # Se usa para las letras de los power-ups y los temporizadores de efectos
 
-# GAME LOOP
+# BUCLE DEL JUEGO
 running = True
 while running:
-    dt = clock.tick(FPS)  # Milliseconds since the previous frame
+    dt = clock.tick(FPS)  # Milisegundos desde el fotograma anterior
 
-    # Handle events
+    # Gestiona los eventos
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-        # Player count selection screen: only the 1 and 2 keys are accepted
+        # Pantalla de selección del número de jugadores: solo se aceptan las teclas 1 y 2
         elif selecting_players:
             if event.type == pygame.KEYDOWN and event.unicode in ("1", "2"):
                 num_players = int(event.unicode)
                 active_players = [player, player2] if num_players == 2 else [player]
                 selecting_players = False
-                # Start the game clock from zero when the game really begins
+                # Pone el reloj de partida a cero cuando la partida empieza de verdad
                 game_time = 0
                 last_obstacle_spawn_time = 0
                 last_powerup_spawn_time = 0
-        # Name entry after a game over: letters build the name, BACKSPACE deletes, ENTER saves
+        # Introducción del nombre tras un game over: las letras forman el nombre, RETROCESO borra, ENTER guarda
         elif entering_name:
             if event.type == pygame.KEYDOWN:
                 if event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
                     save_score(player_name.strip() or DEFAULT_PLAYER_NAME, score)
-                    best_scores = top_scores()  # Reload so the new score appears in the ranking
+                    best_scores = top_scores()  # Recarga para que la nueva puntuación aparezca en el ranking
                     entering_name = False
                 elif event.key == pygame.K_BACKSPACE:
                     player_name = player_name[:-1]
                 elif event.unicode.isprintable() and event.unicode not in ("", ";") and len(player_name) < MAX_NAME_LENGTH:
-                    player_name += event.unicode  # ";" is not allowed because it separates name and score in the file
-        # Toggle pause with ESC (only while the game is still running)
+                    player_name += event.unicode  # ";" no se permite porque separa el nombre y la puntuación en el archivo
+        # Activa o quita la pausa con ESC (solo mientras la partida sigue en marcha)
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE and not game_over:
             paused = not paused
-        # Change player 1 speed with + and - (KEYDOWN fires once per press)
+        # Cambia la velocidad del jugador 1 con + y - (KEYDOWN se dispara una vez por pulsación)
         elif event.type == pygame.KEYDOWN and not game_over and not paused:
             if event.key in (pygame.K_PLUS, pygame.K_KP_PLUS) or event.unicode == "+":
                 player.change_speed(PLAYER_SPEED_STEP)
             elif event.key in (pygame.K_MINUS, pygame.K_KP_MINUS) or event.unicode == "-":
                 player.change_speed(-PLAYER_SPEED_STEP)
-        # Restart with R after a game over: reset everything and go back to the player count selection screen
+        # Reinicia con R tras un game over: lo resetea todo y vuelve a la pantalla de selección de jugadores
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_r and game_over:
             score = 0
             obstacles = []
@@ -92,36 +92,36 @@ while running:
             player.reset_speed()
             survival_time = 0
             game_over = False
-            selecting_players = True  # Timers restart when the new player count is chosen
+            selecting_players = True  # Los temporizadores se reinician al elegir el nuevo número de jugadores
 
     if not selecting_players and not game_over and not paused:
-        game_time += dt  # Advance the game clock only while playing
+        game_time += dt  # Avanza el reloj de partida solo mientras se juega
 
-        # Survival timer: only updated while the game is running, so it freezes on pause and game over
+        # Temporizador de supervivencia: solo se actualiza mientras se juega, así se congela en pausa y en game over
         survival_time = game_time // 1000
 
-        # Increasing difficulty: every POINTS_PER_DIFFICULTY_LEVEL points the delay drops, down to a minimum
+        # Dificultad creciente: cada POINTS_PER_DIFFICULTY_LEVEL puntos baja el retardo, hasta un mínimo
         difficulty_level = score // POINTS_PER_DIFFICULTY_LEVEL
         spawn_delay = max(MIN_SPAWN_OBSTACLE_DELAY, SPAWN_OBSTACLE_DELAY - difficulty_level * SPAWN_DELAY_DECREASE)
 
-        #OBSTACLES spawning logic
+        # Lógica de aparición de OBSTÁCULOS
         if game_time - last_obstacle_spawn_time > spawn_delay:
             obstacles.append(Obstacle())
             last_obstacle_spawn_time = game_time
 
-        # POWER-UPS spawning logic
+        # Lógica de aparición de POWER-UPS
         if game_time - last_powerup_spawn_time > POWERUP_SPAWN_DELAY:
             powerups.append(PowerUp())
             last_powerup_spawn_time = game_time
 
-        # Players that still have lives left
+        # Jugadores a los que aún les quedan vidas
         alive_players = [p for p in active_players if p.is_alive()]
 
-        # Remove temporary effects that have expired
+        # Quita los efectos temporales que han caducado
         for alive_player in alive_players:
             alive_player.update_effects(game_time)
 
-        # Move the power-ups and give their effect to the first player that touches them
+        # Mueve los power-ups y da su efecto al primer jugador que los toque
         remaining_powerups = []
         for powerup in powerups:
             powerup.move()
@@ -136,47 +136,47 @@ while running:
                 remaining_powerups.append(powerup)
         powerups = remaining_powerups
 
-        # Update the position of each obstacle
+        # Actualiza la posición de cada obstáculo
         for obstacle in obstacles:
             obstacle.move()
-            # A hit costs one life; the invulnerability time prevents losing several lives at once
+            # Un golpe cuesta una vida; el tiempo de invulnerabilidad evita perder varias vidas a la vez
             for alive_player in alive_players:
                 if alive_player.rect.colliderect(obstacle.rect):
                     alive_player.take_hit(game_time)
 
-        # The game ends when every active player has run out of lives
+        # La partida termina cuando todos los jugadores activos se quedan sin vidas
         if not any(p.is_alive() for p in active_players):
             game_over = True
-            entering_name = True  # Ask for the player's name before allowing a restart
+            entering_name = True  # Pide el nombre del jugador antes de permitir reiniciar
             player_name = ""
 
-        # Remove obstacles that are off the screen
+        # Elimina los obstáculos que han salido de la pantalla
         visible_obstacles = []
         for obstacle in obstacles:
             if not obstacle.is_off_screen():
                 visible_obstacles.append(obstacle)
             else :
-                score += 1  # Increment the score for each obstacle that goes off screen
-                high_score = max(high_score, score)  # Update the record if it was beaten
+                score += 1  # Suma un punto por cada obstáculo que sale de la pantalla
+                high_score = max(high_score, score)  # Actualiza el récord si se ha superado
         obstacles = visible_obstacles
 
 
-        # Update the position of the players that are still alive
+        # Actualiza la posición de los jugadores que siguen vivos
         if player.is_alive():
             player.moveArrows()
         if num_players == 2 and player2.is_alive():
-            player2.moveWASD()  # Update the second player's position
+            player2.moveWASD()  # Actualiza la posición del segundo jugador
 
-    screen.fill(BACKGROUND_COLOR)  # Blue background
+    screen.fill(BACKGROUND_COLOR)  # Rellena el fondo con BACKGROUND_COLOR
 
-    # Player count selection screen
+    # Pantalla de selección del número de jugadores
     if selecting_players:
         title_text = font.render("Number of players?", True, (255, 255, 255))
         options_text = font.render("Press 1 or 2", True, (255, 255, 255))
         screen.blit(title_text, (WIDTH // 2 - title_text.get_width() // 2, HEIGHT // 2 - title_text.get_height()))
         screen.blit(options_text, (WIDTH // 2 - options_text.get_width() // 2, HEIGHT // 2 + 10))
 
-        # Best saved scores, from highest to lowest
+        # Mejores puntuaciones guardadas, de mayor a menor
         ranking_y = HEIGHT // 2 + 70
         ranking_title = font.render(f"TOP {TOP_SCORES_COUNT}", True, (255, 215, 0))
         screen.blit(ranking_title, (WIDTH // 2 - ranking_title.get_width() // 2, ranking_y))
@@ -187,37 +187,37 @@ while running:
             entry_text = small_font.render(f"{position}. {name}  {saved_score}", True, (255, 255, 255))
             screen.blit(entry_text, (WIDTH // 2 - entry_text.get_width() // 2, ranking_y + 10 + position * 28))
         pygame.display.flip()
-        continue  # Skip the game drawing until the players are chosen
+        continue  # No dibuja la partida hasta que se elijan los jugadores
 
     for active_player in active_players:
         if active_player.is_alive():
-            active_player.draw(screen, game_time)  # Draw each player that is still alive
+            active_player.draw(screen, game_time)  # Dibuja cada jugador que sigue vivo
 
     for obstacle in obstacles:
-        obstacle.draw(screen)  # Draw each obstacle
+        obstacle.draw(screen)  # Dibuja cada obstáculo
 
     for powerup in powerups:
-        powerup.draw(screen, small_font)  # Draw each power-up
+        powerup.draw(screen, small_font)  # Dibuja cada power-up
 
-    # Display the score
+    # Muestra la puntuación
 
     score_text = font.render(f"Score: {score}    High Score: {high_score}", True, (255, 255, 255))
     screen.blit(score_text, (10, 10))
 
-    # Display the survival time
+    # Muestra el tiempo de supervivencia
     time_text = font.render(f"Time: {survival_time}s", True, (255, 255, 255))
     screen.blit(time_text, (10, 40))
 
-    # Display player 1 speed
+    # Muestra la velocidad del jugador 1
     speed_text = font.render(f"Speed: {player.current_speed()}", True, (255, 255, 255))
     screen.blit(speed_text, (10, 70))
 
-    # Display the lives of each active player, in the player's color
+    # Muestra las vidas de cada jugador activo, en el color del jugador
     lives_y = 100
     for index, active_player in enumerate(active_players, start=1):
         lives_text = font.render(f"P{index} Lives: {active_player.lives}", True, active_player.color)
         screen.blit(lives_text, (10, lives_y))
-        # Show the remaining seconds of each active temporary effect next to the lives
+        # Muestra junto a las vidas los segundos que le quedan a cada efecto temporal activo
         effects = []
         if active_player.speed_boost:
             effects.append(f"SPEED {(active_player.speed_boost_until - game_time) // 1000 + 1}s")
@@ -228,12 +228,12 @@ while running:
             screen.blit(effects_text, (lives_text.get_width() + 25, lives_y + 4))
         lives_y += 30
 
-    # Display the game over message if the game is over
+    # Muestra el mensaje de game over si la partida ha terminado
     if game_over:
         game_over_text = font.render("Game Over", True, (255, 0, 0))
         screen.blit(game_over_text, (WIDTH // 2 - game_over_text.get_width() // 2, HEIGHT // 2 - game_over_text.get_height() // 2))
         if entering_name:
-            # Name input box with a blinking cursor
+            # Cuadro para escribir el nombre con un cursor parpadeante
             cursor = "_" if (pygame.time.get_ticks() // 500) % 2 == 0 else " "
             name_text = font.render(f"Enter your name: {player_name}{cursor}", True, (255, 255, 255))
             screen.blit(name_text, (WIDTH // 2 - name_text.get_width() // 2, HEIGHT // 2 + game_over_text.get_height()))
@@ -243,12 +243,12 @@ while running:
             restart_text = font.render("Press R to restart", True, (255, 255, 255))
             screen.blit(restart_text, (WIDTH // 2 - restart_text.get_width() // 2, HEIGHT // 2 + game_over_text.get_height()))
 
-    # Display the pause message if the game is paused
+    # Muestra el mensaje de pausa si el juego está en pausa
     if paused:
         pause_text = font.render("PAUSE", True, (255, 255, 255))
         screen.blit(pause_text, (WIDTH // 2 - pause_text.get_width() // 2, HEIGHT // 2 - pause_text.get_height() // 2))
 
     pygame.display.flip()
 
-# Quit Pygame
+# Cierra Pygame
 pygame.quit()

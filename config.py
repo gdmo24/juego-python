@@ -1,40 +1,58 @@
-# Game constants
+# Constantes del juego
 WIDTH = 800
 HEIGHT = 600
 FPS = 60
-BACKGROUND_COLOR = (0, 0, 0)  # Black background
-PLAYER_COLOR = (60, 140, 255)  # Blue player
-PLAYER_COLOR2 = (255, 140, 60)  # Orange player
-PLAYER_SPEED = 6  # Speed of the player movement
-PLAYER_MIN_SPEED = 2  # Minimum speed reachable with the - key
-PLAYER_MAX_SPEED = 12  # Maximum speed reachable with the + key
-PLAYER_SPEED_STEP = 1  # Speed change per key press
-PLAYER_LIVES = 3  # Lives each player starts with
-INVULNERABILITY_TIME = 2000  # Milliseconds of invulnerability after being hit
-BLINK_INTERVAL = 100  # Milliseconds between blinks while invulnerable
-PLAYER_MAX_LIVES = 5  # Lives can never go above this value with power-ups
+BACKGROUND_COLOR = (0, 0, 0)  # Fondo negro
+PLAYER_COLOR = (60, 140, 255)  # Jugador azul
+PLAYER_COLOR2 = (255, 140, 60)  # Jugador naranja
+PLAYER_SPEED = 6  # Velocidad de movimiento del jugador
+PLAYER_MIN_SPEED = 2  # Velocidad mínima alcanzable con la tecla -
+PLAYER_MAX_SPEED = 12  # Velocidad máxima alcanzable con la tecla +
+PLAYER_SPEED_STEP = 1  # Cambio de velocidad por cada pulsación
+PLAYER_LIVES = 3  # Vidas con las que empieza cada jugador
+INVULNERABILITY_TIME = 2000  # Milisegundos de invulnerabilidad tras recibir un golpe
+BLINK_INTERVAL = 100  # Milisegundos entre parpadeos mientras es invulnerable
+PLAYER_MAX_LIVES = 5  # Las vidas nunca superan este valor con los power-ups
 
 # Power-ups
-POWERUP_SPAWN_DELAY = 8000  # Milliseconds of game time between power-ups
-POWERUP_SIZE = 30  # Diameter of the power-up in pixels
-POWERUP_FALL_SPEED = 3  # Pixels per frame
-POWERUP_DURATION = 5000  # Milliseconds that temporary effects (speed, shield) last
-SPEED_BOOST_AMOUNT = 4  # Extra speed given by the speed power-up
+POWERUP_SPAWN_DELAY = 8000  # Milisegundos de partida entre power-ups
+POWERUP_SIZE = 30  # Diámetro del power-up en píxeles
+POWERUP_FALL_SPEED = 3  # Píxeles por fotograma
+POWERUP_DURATION = 5000  # Milisegundos que duran los efectos temporales (velocidad, escudo)
+SPEED_BOOST_AMOUNT = 4  # Velocidad extra que da el power-up de velocidad
 
-OBSTACLE_MIN_SIZE = 20  # Minimum obstacle size in pixels
-OBSTACLE_MAX_SIZE = 70  # Maximum obstacle size in pixels
+OBSTACLE_MIN_SIZE = 20  # Tamaño mínimo del obstáculo en píxeles
+OBSTACLE_MAX_SIZE = 70  # Tamaño máximo del obstáculo en píxeles
 
 OBSTACLES_COLORS = [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 0), (255, 0, 255), (0, 255, 255)]
 
-SPAWN_OBSTACLE_DELAY = 500 #milliseconds
+SPAWN_OBSTACLE_DELAY = 500  # Milisegundos
 
-# Increasing difficulty
-POINTS_PER_DIFFICULTY_LEVEL = 10  # Every this many points the spawn rate increases
-SPAWN_DELAY_DECREASE = 50  # Milliseconds removed from the spawn delay per level
-MIN_SPAWN_OBSTACLE_DELAY = 150  # The spawn delay never goes below this value (milliseconds)
+# Dificultad creciente
+POINTS_PER_DIFFICULTY_LEVEL = 10  # Cada estos puntos aumenta la frecuencia de aparición
+SPAWN_DELAY_DECREASE = 50  # Milisegundos que se restan al retardo de aparición por nivel
+MIN_SPAWN_OBSTACLE_DELAY = 150  # El retardo de aparición nunca baja de este valor (milisegundos)
 
-# Saved high scores
-SCORES_FILE = "scores.txt"  # File where the scores are stored
-TOP_SCORES_COUNT = 5  # How many scores are shown on the start screen
-MAX_NAME_LENGTH = 12  # Maximum characters of a player name
-DEFAULT_PLAYER_NAME = "Player"  # Name saved when the player leaves it empty
+# Récords guardados
+SCORES_FILE = "scores.txt"  # Archivo donde se guardan las puntuaciones
+TOP_SCORES_COUNT = 5  # Cuántas puntuaciones se muestran en la pantalla de inicio
+MAX_NAME_LENGTH = 12  # Número máximo de caracteres del nombre del jugador
+DEFAULT_PLAYER_NAME = "Player"  # Nombre que se guarda si el jugador lo deja vacío
+
+# Sprites de los jugadores
+PLAYER_IMAGE = "playerShip3_red.png"
+PLAYER_IMAGE2 = "playerShip3_green.png"
+PLAYER_WIDTH = 60  # Ancho al que se escala el sprite del jugador
+
+#Obstacle sprites
+
+METEOR_IMAGES = ["meteorBrown_big1.png", "meteorBrown_big2.png", 
+                 "meteorBrown_med1.png", "meteorBrown_med3.png", 
+                 "meteorBrown_small1.png", "meteorBrown_small2.png"]
+
+
+#Powerup Sprites
+
+SPEED_POWERUP_IMAGE = "powerupYellow_bolt.png"
+LIFE_POWERUP_IMAGE = "pill_green.png"
+SHIELD_POWERUP_IMAGE = "powerupBlue_shield.png"

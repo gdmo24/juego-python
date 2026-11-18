@@ -2,19 +2,19 @@ import os
 
 from config import *
 
-# scores.txt lives next to this file, no matter where the game is launched from
+# scores.txt está junto a este archivo, sin importar desde dónde se lance el juego
 SCORES_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), SCORES_FILE)
 
 
 def load_scores():
-    """Read every saved score from the file and return them as (name, score) sorted from highest to lowest"""
+    """Lee todas las puntuaciones guardadas y las devuelve como (nombre, puntuación) de mayor a menor"""
     scores = []
     if not os.path.exists(SCORES_PATH):
-        return scores  # No games saved yet
+        return scores  # Todavía no hay partidas guardadas
 
     with open(SCORES_PATH, encoding="utf-8") as file:
         for line in file:
-            # Each line has the format: name;score
+            # Cada línea tiene el formato: nombre;puntuación
             parts = line.strip().rsplit(";", 1)
             if len(parts) == 2 and parts[1].isdigit():
                 scores.append((parts[0], int(parts[1])))
@@ -24,11 +24,11 @@ def load_scores():
 
 
 def top_scores(count=TOP_SCORES_COUNT):
-    """Return the best scores, highest first"""
+    """Devuelve las mejores puntuaciones, de mayor a menor"""
     return load_scores()[:count]
 
 
 def save_score(name, score):
-    """Append a new score to the file"""
+    """Añade una nueva puntuación al final del archivo"""
     with open(SCORES_PATH, "a", encoding="utf-8") as file:
         file.write(f"{name};{score}\n")
