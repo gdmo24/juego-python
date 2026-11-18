@@ -38,4 +38,6 @@ py .\main.py
 ## Flujo de trabajo: retos
 
 - Cada reto se implementa en **un único commit**.
+- Los cambios que no son retos (documentación, `TAREAS.txt`, etc.) también se commitean según se hacen, y se suben con `git push` a `origin` (`gdmo24/juego-python`). Nunca se sube nada al remoto `profesor`.
+- Mantener `TAREAS.txt` al día: marcar con `[x]` lo que se termine y añadir los retos nuevos.
 - Cada reto añade su propia subsección `### Reto N — <título>` en la sección `## Retos` del `README.md`, explicando qué se ha hecho y cómo.

@@ -1,0 +1,53 @@
+TAREAS - PROYECTO JUEGO PYTHON (SpaceInvaders_PyGame)
+=====================================================
+
+Carpeta: C:\Users\odiagar211\Documents\Python\SpaceInvaders_PyGame
+Mi repositorio:      https://github.com/gdmo24/juego-python  (remoto "origin")
+Repo del profesor:   https://github.com/sergiobanderas/SpaceInvaders_PyGame  (remoto "profesor")
+
+
+1. YA HECHO
+-----------
+[x] Clonar el proyecto del profesor (llega hasta el Reto 13).
+[x] Instalar pygame-ce  ->  py -m pip install pygame-ce
+[x] Crear mi repositorio juego-python en GitHub.
+[x] Subir el proyecto a mi repositorio.
+
+
+2. ANTES DE EMPEZAR
+-------------------
+[ ] Jugar al juego y entender qué hace cada reto:  py .\main.py
+[ ] Leer el README.md (sección "Retos") y el código de cada archivo:
+      main.py, config.py, player.py, obstacle.py, powerup.py, scores.py
+[ ] Pedir / buscar el enunciado del Reto 14 y siguientes.
+
+
+3. PARA CADA RETO NUEVO
+-----------------------
+[ ] Traer cambios del profesor (por si ha subido algo):  git pull profesor main
+[ ] Programar el reto (código y comentarios en inglés, siguiendo PEP 8).
+[ ] Las constantes nuevas van en config.py.
+[ ] Si hay una clase nueva, va en su propio archivo .py.
+[ ] Probar el juego:  py .\main.py
+[ ] Añadir en README.md la sección:  ### Reto N — <título>
+      (qué se ha hecho y cómo)
+[ ] Actualizar en README.md las secciones "Características" y "Controles" si cambian.
+[ ] Hacer UN commit por reto:
+      git add .
+      git commit -m "Challenge N: <descripción corta>"
+[ ] Subirlo a mi GitHub:  git push
+
+
+4. RETOS PENDIENTES
+-------------------
+[ ] Reto 14 - (pendiente de enunciado)
+[ ] Reto 15 - (pendiente de enunciado)
+
+
+5. COMANDOS ÚTILES
+------------------
+py .\main.py               -> ejecutar el juego
+git status                 -> ver qué archivos he cambiado
+git log --oneline          -> ver los commits
+git pull profesor main     -> traer los cambios del profesor
+git push                   -> subir mis cambios a mi GitHub
