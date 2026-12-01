@@ -377,3 +377,14 @@ Si los jugadores aguantan **1 minuto y 30 segundos** sin quedarse sin vidas, el 
   - Se usa el reloj de partida `game_time`, que no avanza en pausa. Cuando llega a `LEVEL_DURATION` y queda algún jugador vivo, se ponen `game_over` y `level_complete` a `True`. Así se reutiliza todo lo del Game Over: se para el juego, se pide el nombre y se reinicia con R.
   - El marcador muestra el tiempo que falta en formato minutos:segundos (`seconds_left // 60` son los minutos y `seconds_left % 60` los segundos; `:02d` escribe siempre dos cifras, por ejemplo `1:05`).
   - Al superar un nivel, la siguiente partida se juega en el nivel siguiente.
+
+### Reto 26 — Menú inicial para elegir nivel
+
+Después de elegir el número de jugadores aparece un menú con los 4 niveles. Se elige uno con las teclas **1 a 4**. Al pulsar R tras terminar una partida se vuelve a la pantalla de jugadores y, después, a este menú.
+
+- En `main.py`:
+  - Nueva variable `selecting_level`, que vale `True` mientras se muestra el menú. Funciona igual que `selecting_players` del Reto 10: mientras es `True`, el juego no avanza y solo se dibuja el menú.
+  - Al pulsar 1 o 2 en la pantalla de jugadores, en vez de empezar la partida se pasa al menú de niveles.
+  - En el menú se acepta la tecla de cualquier nivel que exista. La lista de teclas válidas se crea con `range(1, len(LEVELS) + 1)`, así funcionaría igual si se añadieran más niveles en `config.py`.
+  - Al elegir nivel se guarda en `current_level` (tecla − 1, porque las listas empiezan en 0), se carga su fondo y se ponen a cero los temporizadores de la partida.
+  - El menú se dibuja recorriendo `LEVELS` con `enumerate(..., start=1)`, que da el número de cada opción.

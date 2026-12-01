@@ -23,6 +23,7 @@ player = Player(375, 530)
 player2 = Player(100, 100, PLAYER_COLOR2,2, PLAYER_IMAGE2)  # Crea el objeto del segundo jugador
 
 selecting_players = True  # El juego empieza en la pantalla de selección del número de jugadores
+selecting_level = False  # Reto 26: True mientras se muestra el menú para elegir nivel
 num_players = 1  # Número de jugadores elegido en la pantalla de selección (1 o 2)
 active_players = []  # Jugadores que participan en la partida actual
 
@@ -68,6 +69,12 @@ while running:
                 num_players = int(event.unicode)
                 active_players = [player, player2] if num_players == 2 else [player]
                 selecting_players = False
+                selecting_level = True  # Reto 26: después de elegir jugadores, se elige el nivel
+        # Reto 26: menú de niveles: se elige el nivel con las teclas 1 a 4
+        elif selecting_level:
+            if event.type == pygame.KEYDOWN and event.unicode in [str(number) for number in range(1, len(LEVELS) + 1)]:
+                current_level = int(event.unicode) - 1  # La tecla 1 es la posición 0 de LEVELS
+                selecting_level = False
                 # Reto 24: carga los ajustes y el fondo del nivel que se va a jugar
                 level = LEVELS[current_level]
                 background = Background(level["background"])
@@ -112,9 +119,9 @@ while running:
             survival_time = 0
             game_over = False
             level_complete = False
-            selecting_players = True  # Los temporizadores se reinician al elegir el nuevo número de jugadores
+            selecting_players = True  # Vuelve a la pantalla de jugadores; los temporizadores se reinician al elegir el nivel
 
-    if not selecting_players and not game_over and not paused:
+    if not selecting_players and not selecting_level and not game_over and not paused:
         game_time += dt  # Avanza el reloj de partida solo mientras se juega
         background.update()  # Reto 23: el fondo se mueve (y se para en pausa y en game over)
 
@@ -254,8 +261,6 @@ while running:
             entering_name = True  # También se guarda la puntuación
             player_name = ""
             play_sound(LEVEL_COMPLETE_SOUND)
-            # La próxima partida será en el nivel siguiente (si no era el último)
-            current_level = min(current_level + 1, len(LEVELS) - 1)
 
         # Elimina los obstáculos que han salido de la pantalla
         visible_obstacles = []
@@ -295,6 +300,18 @@ while running:
             screen.blit(entry_text, (WIDTH // 2 - entry_text.get_width() // 2, ranking_y + 10 + position * 28))
         pygame.display.flip()
         continue  # No dibuja la partida hasta que se elijan los jugadores
+
+    # Reto 26: menú de selección de nivel
+    if selecting_level:
+        title_text = font.render("Choose a level", True, (255, 255, 255))
+        screen.blit(title_text, (WIDTH // 2 - title_text.get_width() // 2, 150))
+        for number, each_level in enumerate(LEVELS, start=1):
+            option_text = font.render(f"{number}. {each_level['name']}", True, (255, 215, 0))
+            screen.blit(option_text, (WIDTH // 2 - option_text.get_width() // 2, 180 + number * 50))
+        hint_text = small_font.render(f"Press 1 to {len(LEVELS)}", True, (200, 200, 200))
+        screen.blit(hint_text, (WIDTH // 2 - hint_text.get_width() // 2, 200 + (len(LEVELS) + 1) * 50))
+        pygame.display.flip()
+        continue  # No dibuja la partida hasta que se elija el nivel
 
     for active_player in active_players:
         if active_player.is_alive():
