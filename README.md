@@ -4,21 +4,11 @@ Es un juego de naves hecho con Python y Pygame. Llevas una nave en la parte de a
 
 ## Gameplay
 
-[Ver el vídeo del gameplay](videos/gameplay.mp4)
+[Ver el vídeo: videos/gameplay.mp4
 
 ## Cómo ejecutarlo
 
-Con `pip install pygame` me daba error, así que lo instalé con:
 
-```
-py -m pip install pygame-ce
-```
-
-Para jugar entro en la carpeta del juego y escribo:
-
-```
-py .\main.py
-```
 
 ## Controles
 

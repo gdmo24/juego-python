@@ -1,1 +1,0 @@
-Neo4j, MATCH (c:Cliente) WHERE c.saldo > 1000 RETURN c.nombre
