@@ -346,3 +346,23 @@ El fondo del Reto 17 baja poco a poco mientras se juega, y da la sensación de q
   - Nuevo método `update()`: suma `BACKGROUND_SCROLL_SPEED` a `offset` y usa `% tile_height` para volver a 0 al llegar al alto de una baldosa. Como la imagen se repite, ese salto no se nota y el movimiento parece infinito.
   - `draw()` empieza a dibujar las filas en `offset - tile_height`, una baldosa por encima de la ventana, para que arriba nunca quede un hueco vacío.
 - En `main.py` se llama a `background.update()` dentro del bloque que solo se ejecuta mientras se juega.
+
+### Reto 24 — Cuatro niveles
+
+El juego tiene **4 niveles**. Cada uno tiene su propio fondo y es más difícil que el anterior: los meteoritos salen más a menudo y caen más rápido, y las naves enemigas aparecen antes y disparan más.
+
+| Nivel   | Fondo            | Meteoritos cada | Velocidad meteoritos | Naves enemigas cada | Disparo enemigo cada |
+|---------|------------------|-----------------|----------------------|---------------------|----------------------|
+| Level 1 | `blue.png`       | 600 ms          | 2 – 5                | 12 s                | 2,5 s                |
+| Level 2 | `purple.png`     | 500 ms          | 2 – 6                | 9 s                 | 2 s                  |
+| Level 3 | `darkPurple.png` | 400 ms          | 3 – 7                | 7 s                 | 1,6 s                |
+| Level 4 | `black.png`      | 300 ms          | 3 – 8                | 5 s                 | 1,2 s                |
+
+- Nueva constante `LEVELS` en `config.py`: una lista con un diccionario por nivel. Cada diccionario guarda el nombre, el fondo y los valores de dificultad de la tabla. Para cambiar un nivel solo hay que tocar esta lista.
+- En `main.py`:
+  - `current_level` guarda qué nivel se juega (0 es el nivel 1, porque las listas empiezan en 0) y `level` guarda su diccionario.
+  - Al empezar la partida se crea el `Background` con el fondo del nivel.
+  - La dificultad progresiva del Reto 7 parte ahora del `spawn_delay` del nivel en lugar de `SPAWN_OBSTACLE_DELAY`.
+  - El nombre del nivel se muestra arriba a la derecha.
+- `Obstacle` recibe `speed_range` (velocidad mínima y máxima del nivel) y se lo pasa a sus trozos (Reto 21).
+- `Enemy` recibe `shoot_delay`, el tiempo entre disparos del nivel.

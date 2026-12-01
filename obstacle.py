@@ -7,7 +7,7 @@ from assets import load_image
 class Obstacle:
     """Un obstáculo que el jugador debe esquivar"""
 
-    def __init__(self, size=None, center=None, side_speed=0, image_name=None):
+    def __init__(self, size=None, center=None, side_speed=0, image_name=None, speed_range=(2, 7)):
         """Crea un meteorito. Sin parámetros, aparece al azar encima de la pantalla.
         Reto 21: los trozos de un meteorito roto se crean indicando su tamaño, su centro, su velocidad lateral y su imagen"""
         if size is None:
@@ -22,7 +22,8 @@ class Obstacle:
             self.rect = self.image.get_rect(bottomleft=(x, 0))
         else:
             self.rect = self.image.get_rect(center=center)
-        self.speed = random.randint(2, 7)  # Velocidad aleatoria para el obstáculo
+        self.speed_range = speed_range  # Reto 24: velocidad mínima y máxima según el nivel
+        self.speed = random.randint(speed_range[0], speed_range[1])  # Velocidad aleatoria para el obstáculo
         self.side_speed = side_speed  # Reto 21: píxeles por fotograma hacia los lados (0 = cae recto)
         # Reto 20: cada meteorito gira con un ángulo inicial y una velocidad de giro al azar
         self.angle = random.uniform(0, 360)  # Ángulo actual en grados
@@ -54,8 +55,8 @@ class Obstacle:
             return []
         fragment_size = max(OBSTACLE_MIN_SIZE, self.size // 2)  # Cada trozo mide la mitad, sin bajar del mínimo
         center = (self.center_x, self.center_y)
-        left_piece = Obstacle(fragment_size, center, -FRAGMENT_SIDE_SPEED, random.choice(METEOR_FRAGMENT_IMAGES))
-        right_piece = Obstacle(fragment_size, center, FRAGMENT_SIDE_SPEED, random.choice(METEOR_FRAGMENT_IMAGES))
+        left_piece = Obstacle(fragment_size, center, -FRAGMENT_SIDE_SPEED, random.choice(METEOR_FRAGMENT_IMAGES), self.speed_range)
+        right_piece = Obstacle(fragment_size, center, FRAGMENT_SIDE_SPEED, random.choice(METEOR_FRAGMENT_IMAGES), self.speed_range)
         return [left_piece, right_piece]
 
     def is_off_screen(self):

@@ -9,7 +9,7 @@ from bullet import Bullet
 class Enemy:
     """Reto 22: nave enemiga que entra desde arriba, patrulla de lado a lado y dispara hacia abajo"""
 
-    def __init__(self, now):
+    def __init__(self, now, shoot_delay=ENEMY_SHOOT_DELAY):
         self.image = load_image(random.choice(ENEMY_IMAGES), width=ENEMY_WIDTH)
         self.mask = pygame.mask.from_surface(self.image)  # Para las colisiones precisas (Reto 20)
         x = random.randint(0, WIDTH - self.image.get_width())
@@ -17,8 +17,9 @@ class Enemy:
         self.target_y = random.randint(ENEMY_MIN_Y, ENEMY_MAX_Y)  # Altura a la que baja y se queda patrullando
         self.side_speed = random.choice([-ENEMY_SPEED, ENEMY_SPEED])  # Empieza hacia la izquierda o la derecha
         self.lives = ENEMY_LIVES
+        self.shoot_delay = shoot_delay  # Reto 24: tiempo entre disparos según el nivel
         # Momento del último disparo; con un valor al azar, las naves no disparan todas a la vez
-        self.last_shot_time = now - random.randint(0, ENEMY_SHOOT_DELAY)
+        self.last_shot_time = now - random.randint(0, shoot_delay)
 
     def move(self):
         """Baja hasta su altura de patrulla y después se mueve de lado a lado, rebotando en los bordes"""
@@ -32,7 +33,7 @@ class Enemy:
 
     def shoot(self, now):
         """Devuelve un disparo hacia abajo si ha pasado el tiempo de espera. Si no, devuelve None"""
-        if now - self.last_shot_time < ENEMY_SHOOT_DELAY:
+        if now - self.last_shot_time < self.shoot_delay:
             return None
         self.last_shot_time = now
         return Bullet(self.rect.centerx, self.rect.bottom, ENEMY_BULLET_SPEED, ENEMY_BULLET_IMAGE)

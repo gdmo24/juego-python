@@ -14,7 +14,9 @@ pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Moving Player Game")
 clock = pygame.time.Clock()
-background = Background()  # Reto 17: fondo con imagen
+current_level = 0  # Reto 24: posición en LEVELS del nivel que se juega (0 = nivel 1)
+level = LEVELS[current_level]  # Ajustes del nivel actual
+background = Background(level["background"])  # Reto 17: fondo con imagen (Reto 24: el del nivel)
 
 # Crea el objeto del jugador
 player = Player(375, 530)
@@ -65,6 +67,9 @@ while running:
                 num_players = int(event.unicode)
                 active_players = [player, player2] if num_players == 2 else [player]
                 selecting_players = False
+                # Reto 24: carga los ajustes y el fondo del nivel que se va a jugar
+                level = LEVELS[current_level]
+                background = Background(level["background"])
                 # Pone el reloj de partida a cero cuando la partida empieza de verdad
                 game_time = 0
                 last_obstacle_spawn_time = 0
@@ -116,11 +121,11 @@ while running:
 
         # Dificultad creciente: cada POINTS_PER_DIFFICULTY_LEVEL puntos baja el retardo, hasta un mínimo
         difficulty_level = score // POINTS_PER_DIFFICULTY_LEVEL
-        spawn_delay = max(MIN_SPAWN_OBSTACLE_DELAY, SPAWN_OBSTACLE_DELAY - difficulty_level * SPAWN_DELAY_DECREASE)
+        spawn_delay = max(MIN_SPAWN_OBSTACLE_DELAY, level["spawn_delay"] - difficulty_level * SPAWN_DELAY_DECREASE)  # Reto 24: parte del retardo del nivel
 
         # Lógica de aparición de OBSTÁCULOS
         if game_time - last_obstacle_spawn_time > spawn_delay:
-            obstacles.append(Obstacle())
+            obstacles.append(Obstacle(speed_range=level["meteor_speed"]))  # Reto 24: velocidad según el nivel
             last_obstacle_spawn_time = game_time
 
         # Lógica de aparición de POWER-UPS
@@ -129,8 +134,8 @@ while running:
             last_powerup_spawn_time = game_time
 
         # Reto 22: aparece una nave enemiga cada cierto tiempo, sin pasar del máximo
-        if game_time - last_enemy_spawn_time > ENEMY_SPAWN_DELAY and len(enemies) < ENEMY_MAX_COUNT:
-            enemies.append(Enemy(game_time))
+        if game_time - last_enemy_spawn_time > level["enemy_spawn_delay"] and len(enemies) < ENEMY_MAX_COUNT:  # Reto 24: según el nivel
+            enemies.append(Enemy(game_time, level["enemy_shoot_delay"]))
             last_enemy_spawn_time = game_time
 
         # Jugadores a los que aún les quedan vidas
@@ -306,6 +311,10 @@ while running:
     # Muestra el tiempo de supervivencia
     time_text = font.render(f"Time: {survival_time}s", True, (255, 255, 255))
     screen.blit(time_text, (10, 40))
+
+    # Reto 24: muestra el nivel arriba a la derecha
+    level_text = font.render(level["name"], True, (255, 215, 0))
+    screen.blit(level_text, (WIDTH - level_text.get_width() - 10, 10))
 
     # Muestra la velocidad del jugador 1
     speed_text = font.render(f"Speed: {player.current_speed()}", True, (255, 255, 255))

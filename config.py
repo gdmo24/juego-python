@@ -36,6 +36,23 @@ ENEMY_BULLET_IMAGE = "laserRed01.png"  # Imagen del láser enemigo
 ENEMY_BULLET_SPEED = 6  # Píxeles por fotograma (positivo = hacia abajo)
 ENEMY_POINTS = 15  # Puntos por destruir una nave enemiga
 
+# Niveles (Reto 24): cada nivel tiene su fondo y su dificultad
+#   background: imagen de fondo
+#   spawn_delay: milisegundos entre meteoritos al empezar el nivel
+#   meteor_speed: velocidad mínima y máxima de caída de los meteoritos
+#   enemy_spawn_delay: milisegundos entre la aparición de dos naves enemigas
+#   enemy_shoot_delay: milisegundos entre dos disparos de la misma nave
+LEVELS = [
+    {"name": "Level 1", "background": "blue.png", "spawn_delay": 600,
+     "meteor_speed": (2, 5), "enemy_spawn_delay": 12000, "enemy_shoot_delay": 2500},
+    {"name": "Level 2", "background": "purple.png", "spawn_delay": 500,
+     "meteor_speed": (2, 6), "enemy_spawn_delay": 9000, "enemy_shoot_delay": 2000},
+    {"name": "Level 3", "background": "darkPurple.png", "spawn_delay": 400,
+     "meteor_speed": (3, 7), "enemy_spawn_delay": 7000, "enemy_shoot_delay": 1600},
+    {"name": "Level 4", "background": "black.png", "spawn_delay": 300,
+     "meteor_speed": (3, 8), "enemy_spawn_delay": 5000, "enemy_shoot_delay": 1200},
+]
+
 # Sonidos (Reto 19)
 SHOOT_SOUND = "sfx_laser1.ogg"  # Al disparar
 EXPLOSION_SOUND = "sfx_twoTone.ogg"  # Al destruir un meteorito
