@@ -320,3 +320,18 @@ Al disparar a un meteorito grande, en lugar de desaparecer se parte en **dos tro
   - Nuevo método `split()`: si el meteorito mide `METEOR_SPLIT_MIN_SIZE` o más, devuelve una lista con dos trozos de la mitad de tamaño, uno hacia la izquierda (velocidad negativa) y otro hacia la derecha. Si es pequeño, devuelve una lista vacía.
   - `is_off_screen()` también comprueba los lados, porque los trozos pueden salir por ahí.
 - En `main.py`, al destruir un meteorito se añaden sus trozos a la lista con `obstacles.extend(hit_obstacle.split())`.
+
+### Reto 22 — Naves enemigas que disparan
+
+Cada 7 segundos aparece una nave enemiga (como mucho 3 a la vez). Baja hasta una altura al azar, patrulla de lado a lado rebotando en los bordes y dispara láseres rojos hacia abajo. Si un láser enemigo o la propia nave tocan a un jugador, este pierde una vida. Cada nave aguanta 2 disparos y al destruirla se ganan **15 puntos**.
+
+- Nuevas constantes en `config.py`: imágenes y tamaño (`ENEMY_IMAGES`, `ENEMY_WIDTH`), movimiento (`ENEMY_SPEED`, `ENEMY_MIN_Y`, `ENEMY_MAX_Y`), resistencia (`ENEMY_LIVES`), aparición (`ENEMY_SPAWN_DELAY`, `ENEMY_MAX_COUNT`), disparo (`ENEMY_SHOOT_DELAY`, `ENEMY_BULLET_IMAGE`, `ENEMY_BULLET_SPEED`) y puntos (`ENEMY_POINTS`).
+- Nueva clase `Enemy` en `enemy.py`:
+  - Al crearse elige una imagen al azar, una altura de patrulla (`target_y`) y un sentido de movimiento.
+  - `move()`: mientras no llega a su altura, baja; después se mueve de lado y cambia de sentido al tocar un borde.
+  - `shoot(now)`: igual que el jugador, solo dispara si ha pasado `ENEMY_SHOOT_DELAY`. Reutiliza la clase `Bullet` del Reto 18 con velocidad positiva (hacia abajo) y el láser rojo. El primer disparo se retrasa un tiempo al azar para que las naves no disparen todas a la vez.
+  - `take_hit()`: resta una vida y devuelve `True` cuando la nave queda destruida.
+- En `main.py`:
+  - Nuevas listas `enemies` y `enemy_bullets`, y el temporizador `last_enemy_spawn_time`. Todo se vacía al reiniciar.
+  - Los disparos del jugador comprueban primero los meteoritos y, si no tocan ninguno, las naves enemigas.
+  - Todos los choques usan `precise_collision()` (Reto 20) y el daño suena con `DAMAGE_SOUND` (Reto 19).

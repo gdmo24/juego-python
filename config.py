@@ -21,6 +21,20 @@ BULLET_SPEED = -10  # Píxeles por fotograma (negativo = hacia arriba)
 SHOOT_COOLDOWN = 300  # Milisegundos mínimos entre dos disparos del mismo jugador
 METEOR_POINTS = 5  # Puntos extra por destruir un meteorito
 
+# Naves enemigas (Reto 22)
+ENEMY_IMAGES = ["enemyBlack1.png", "enemyBlue2.png", "enemyGreen3.png", "enemyRed4.png"]
+ENEMY_WIDTH = 55  # Ancho al que se escala la nave enemiga
+ENEMY_SPEED = 2  # Píxeles por fotograma al bajar y al moverse de lado
+ENEMY_MIN_Y = 40  # Altura mínima a la que patrullan
+ENEMY_MAX_Y = 200  # Altura máxima a la que patrullan
+ENEMY_LIVES = 2  # Disparos que aguanta cada nave
+ENEMY_SPAWN_DELAY = 7000  # Milisegundos de partida entre la aparición de dos naves
+ENEMY_MAX_COUNT = 3  # Naves enemigas como máximo a la vez en pantalla
+ENEMY_SHOOT_DELAY = 1800  # Milisegundos entre dos disparos de la misma nave
+ENEMY_BULLET_IMAGE = "laserRed01.png"  # Imagen del láser enemigo
+ENEMY_BULLET_SPEED = 6  # Píxeles por fotograma (positivo = hacia abajo)
+ENEMY_POINTS = 15  # Puntos por destruir una nave enemiga
+
 # Sonidos (Reto 19)
 SHOOT_SOUND = "sfx_laser1.ogg"  # Al disparar
 EXPLOSION_SOUND = "sfx_twoTone.ogg"  # Al destruir un meteorito

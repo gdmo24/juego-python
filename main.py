@@ -7,6 +7,7 @@ from scores import top_scores, save_score
 from background import Background
 from sounds import play_sound
 from collision import precise_collision
+from enemy import Enemy
 
 # Inicializa Pygame
 pygame.init()
@@ -26,12 +27,15 @@ active_players = []  # Jugadores que participan en la partida actual
 obstacles = [] # Lista para guardar los obstáculos
 powerups = []  # Lista para guardar los power-ups que caen por la pantalla
 bullets = []  # Reto 18: disparos de los jugadores
+enemies = []  # Reto 22: naves enemigas
+enemy_bullets = []  # Reto 22: disparos de las naves enemigas
 
 # Reloj de partida: milisegundos de juego real. Solo avanza mientras se juega,
 # así que las pausas, los menús y la pantalla de game over no cuentan para ningún temporizador.
 game_time = 0
 last_obstacle_spawn_time = 0  # Tiempo de partida en que apareció el último obstáculo
 last_powerup_spawn_time = 0  # Tiempo de partida en que apareció el último power-up
+last_enemy_spawn_time = 0  # Reto 22: tiempo de partida en que apareció la última nave enemiga
 
 score = 0  # Inicializa la puntuación
 best_scores = top_scores()  # Mejores puntuaciones leídas de scores.txt al empezar el juego
@@ -65,6 +69,7 @@ while running:
                 game_time = 0
                 last_obstacle_spawn_time = 0
                 last_powerup_spawn_time = 0
+                last_enemy_spawn_time = 0
         # Introducción del nombre tras un game over: las letras forman el nombre, RETROCESO borra, ENTER guarda
         elif entering_name:
             if event.type == pygame.KEYDOWN:
@@ -91,6 +96,8 @@ while running:
             obstacles = []
             powerups = []
             bullets = []
+            enemies = []
+            enemy_bullets = []
             for each_player in (player, player2):
                 each_player.reset_position()
                 each_player.reset_lives()
@@ -119,6 +126,11 @@ while running:
         if game_time - last_powerup_spawn_time > POWERUP_SPAWN_DELAY:
             powerups.append(PowerUp())
             last_powerup_spawn_time = game_time
+
+        # Reto 22: aparece una nave enemiga cada cierto tiempo, sin pasar del máximo
+        if game_time - last_enemy_spawn_time > ENEMY_SPAWN_DELAY and len(enemies) < ENEMY_MAX_COUNT:
+            enemies.append(Enemy(game_time))
+            last_enemy_spawn_time = game_time
 
         # Jugadores a los que aún les quedan vidas
         alive_players = [p for p in active_players if p.is_alive()]
@@ -151,6 +163,32 @@ while running:
                     if alive_player.take_hit(game_time):
                         play_sound(DAMAGE_SOUND)  # Reto 19: sonido de daño (solo si de verdad pierde una vida)
 
+        # Reto 22: las naves enemigas se mueven, disparan y dañan al jugador que choque con ellas
+        for enemy in enemies:
+            enemy.move()
+            enemy_bullet = enemy.shoot(game_time)
+            if enemy_bullet:
+                enemy_bullets.append(enemy_bullet)
+            for alive_player in alive_players:
+                if precise_collision(alive_player, enemy) and alive_player.take_hit(game_time):
+                    play_sound(DAMAGE_SOUND)
+
+        # Reto 22: los disparos enemigos bajan y quitan una vida al jugador que toquen
+        remaining_enemy_bullets = []
+        for enemy_bullet in enemy_bullets:
+            enemy_bullet.move()
+            hit_player = None
+            for alive_player in alive_players:
+                if precise_collision(alive_player, enemy_bullet):
+                    hit_player = alive_player
+                    break
+            if hit_player:
+                if hit_player.take_hit(game_time):
+                    play_sound(DAMAGE_SOUND)
+            elif not enemy_bullet.is_off_screen():
+                remaining_enemy_bullets.append(enemy_bullet)
+        enemy_bullets = remaining_enemy_bullets
+
         # Reto 18: cada jugador vivo dispara mientras mantiene pulsada su tecla de disparo
         keys = pygame.key.get_pressed()
         shooters = [(player, pygame.K_SPACE)]  # El jugador 1 dispara con ESPACIO
@@ -172,7 +210,20 @@ while running:
                 if precise_collision(bullet, obstacle):  # Reto 20: colisión precisa
                     hit_obstacle = obstacle
                     break
-            if hit_obstacle:
+            # Reto 22: si no ha tocado ningún meteorito, mira si toca alguna nave enemiga
+            hit_enemy = None
+            if not hit_obstacle:
+                for enemy in enemies:
+                    if precise_collision(bullet, enemy):
+                        hit_enemy = enemy
+                        break
+            if hit_enemy:
+                if hit_enemy.take_hit():  # True si la nave se ha quedado sin vidas
+                    enemies.remove(hit_enemy)
+                    play_sound(EXPLOSION_SOUND)
+                    score += ENEMY_POINTS
+                    high_score = max(high_score, score)
+            elif hit_obstacle:
                 obstacles.remove(hit_obstacle)  # El meteorito destruido desaparece
                 obstacles.extend(hit_obstacle.split())  # Reto 21: si era grande, en su lugar aparecen dos trozos
                 play_sound(EXPLOSION_SOUND)  # Reto 19: sonido de explosión
@@ -239,6 +290,12 @@ while running:
 
     for bullet in bullets:
         bullet.draw(screen)  # Reto 18: dibuja cada disparo
+
+    for enemy in enemies:
+        enemy.draw(screen)  # Reto 22: dibuja cada nave enemiga
+
+    for enemy_bullet in enemy_bullets:
+        enemy_bullet.draw(screen)  # Reto 22: dibuja cada disparo enemigo
 
     # Muestra la puntuación
 
