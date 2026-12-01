@@ -52,67 +52,69 @@ py .\main.py
 
 ## Retos nuevos
 
-### Reto 17 — Fondo del juego
+### 1. Background de juego
 
 * He cambiado el fondo negro por una imagen del espacio.
 * La imagen es pequeña, así que la repito por toda la pantalla, como si fueran baldosas.
 * Está en `background.py`.
 
-### Reto 18 — Disparar y destruir meteoritos
+### 2. El player dispara y destruye meteoritos (puntos extra)
 
 * El jugador 1 dispara con Espacio y el jugador 2 con Shift izquierdo.
 * Si un disparo toca un meteorito, el meteorito desaparece y te dan 5 puntos más.
 * Entre un disparo y otro tienen que pasar 150 milisegundos, para que no salgan todos seguidos.
 * Los disparos están en `bullet.py`.
 
-### Reto 19 — Sonidos
+### 3. Sonidos: disparo, explosión del meteorito y daño
 
 * Suena algo cuando disparas, cuando destruyes algo y cuando te quitan una vida.
 * Los sonidos son del paquete de Kenney que está en `assets`.
 * Se cargan en `sounds.py`. Si el ordenador no tiene altavoces, el juego funciona igual.
 
-### Reto 20 — Meteoritos que giran y choques precisos
+### 4. Meteoritos que giran y colisiones precisas
 
 * Los meteoritos giran mientras caen, cada uno hacia un lado y a una velocidad distinta.
 * Antes el choque se miraba con el rectángulo de la imagen y a veces te daban sin tocarte.
 * Ahora solo cuenta si se tocan las partes que se ven de verdad. Para eso uso las máscaras de Pygame, en `collision.py`.
 
-### Reto 21 — Meteoritos que se parten
+### 5. Meteoritos que se parten
 
 * Si le disparas a un meteorito grande, se parte en dos trozos más pequeños.
 * Los trozos salen uno hacia cada lado.
 * Si el meteorito ya es pequeño, se destruye y ya está.
 
-### Reto 22 — Naves enemigas que disparan
+### 6. Naves enemigas que disparan
 
 * Cada cierto tiempo sale una nave enemiga, baja un poco y se mueve de un lado a otro.
 * Te dispara. Si te da un disparo o chocas con la nave, pierdes una vida.
 * Cada nave aguanta 2 disparos y, si la destruyes, te dan 15 puntos.
 * Las naves enemigas están en `enemy.py`.
 
-### Reto 23 — Fondo en movimiento
+### 7. Fondo en movimiento
 
 * El fondo baja poco a poco y parece que la nave va avanzando.
 * Cuando el juego está en pausa o has perdido, el fondo se para.
 
-### Reto 24 — 4 niveles (opcional)
+## Retos opcionales
+
+### Crear 4 niveles
 
 * Hay 4 niveles y cada uno tiene un fondo distinto.
 * Cada nivel es más difícil que el anterior: salen más meteoritos, caen más rápido y las naves enemigas salen antes y disparan más.
 * Los ajustes de cada nivel están en una lista en `config.py`.
 
-### Reto 25 — Pasar el nivel aguantando 1:30 (opcional)
+### Terminar un nivel si me mantengo 1:30
 
 * Si aguantas 1 minuto y 30 segundos sin perder todas las vidas, pasas el nivel y sale "LEVEL COMPLETE!".
 * Arriba se ve el tiempo que te falta.
 * Al terminar te pide el nombre para guardar la puntuación.
 
-### Reto 26 — Menú para elegir nivel (opcional)
+### Menú inicial para seleccionar nivel
 
 * Después de elegir cuántos jugadores sois, sale un menú con los 4 niveles.
 * Eliges el nivel con las teclas 1 a 4.
 
-### Reto 27 — Desbloquear niveles (opcional)
+### Solo puedes ir al nivel siguiente si has terminado el anterior
 
 * Al principio solo puedes jugar el nivel 1.
 * Cuando pasas un nivel, se desbloquea el siguiente.
