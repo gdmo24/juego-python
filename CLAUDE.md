@@ -3,7 +3,7 @@
 ## Idioma
 
 - **Código, nombres de variables, funciones y clases: en inglés.**
-- **Comentarios y docstrings: de momento, en español.**
+- **Comentarios y docstrings: en inglés.**
 - **Comunicación con Claude (respuestas, explicaciones y mensajes en el chat): en español.**
 
 ## Proyecto
