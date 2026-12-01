@@ -7,27 +7,27 @@ from bullet import Bullet
 
 
 class Player:
-    """El jugador controlado por el usuario"""
+    """The player controlled by the user"""
 
     def __init__(self, x, y, color=PLAYER_COLOR, speed=PLAYER_SPEED, image_name=PLAYER_IMAGE):
-        """Inicializa el jugador con una posición, un tamaño y la imagen de la nave"""
+        """Initialize the player with a position, a size and the ship image"""
         self.image = load_image(image_name, width=PLAYER_WIDTH)
         self.rect = self.image.get_rect(topleft=(x, y))
-        self.mask = pygame.mask.from_surface(self.image)  # Reto 20: píxeles de la nave, para las colisiones precisas
-        self.start_position = (x, y)  # Guarda el punto de aparición para los reinicios
+        self.mask = pygame.mask.from_surface(self.image)  # Challenge 20: ship pixels, for precise collisions
+        self.start_position = (x, y)  # Save the spawn point for restarts
         self.color = color
         self.speed = speed
-        self.start_speed = speed  # Guarda la velocidad inicial para los reinicios
+        self.start_speed = speed  # Save the starting speed for restarts
         self.lives = PLAYER_LIVES
-        self.invulnerable_until = 0  # Tiempo de partida (ms) hasta el que el jugador no puede recibir daño
-        self.shield_until = 0  # Tiempo de partida (ms) hasta el que el escudo protege al jugador
-        self.speed_boost = 0  # Velocidad extra del power-up de velocidad
-        self.speed_boost_until = 0  # Tiempo de partida (ms) en el que termina el aumento de velocidad
-        self.last_shot_time = -SHOOT_COOLDOWN  # Reto 18: momento del último disparo (así puede disparar nada más empezar)
+        self.invulnerable_until = 0  # Game time (ms) until which the player cannot be damaged
+        self.shield_until = 0  # Game time (ms) until which the shield protects the player
+        self.speed_boost = 0  # Extra speed from the speed power-up
+        self.speed_boost_until = 0  # Game time (ms) when the speed boost ends
+        self.last_shot_time = -SHOOT_COOLDOWN  # Challenge 18: time of the last shot (so it can shoot right at the start)
 
     def moveArrows(self):
-        """Actualiza la posición del jugador según las flechas del teclado"""
-        keys = pygame.key.get_pressed()  # Obtiene el estado de todas las teclas
+        """Update the player's position using the arrow keys"""
+        keys = pygame.key.get_pressed()  # Get the state of all keys
 
         if keys[pygame.K_LEFT]:
             self.rect.x -= self.current_speed()
@@ -41,8 +41,8 @@ class Player:
         self.keep_inside_screen()
 
     def moveWASD(self):
-        """Actualiza la posición del jugador según las teclas WASD"""
-        keys = pygame.key.get_pressed()  # Obtiene el estado de todas las teclas
+        """Update the player's position using the WASD keys"""
+        keys = pygame.key.get_pressed()  # Get the state of all keys
 
         if keys[pygame.K_a]:
             self.rect.x -= self.current_speed()
@@ -56,67 +56,67 @@ class Player:
         self.keep_inside_screen()
 
     def shoot(self, now):
-        """Reto 18: crea un disparo desde la punta de la nave si ha pasado el tiempo de espera. Si no, devuelve None"""
+        """Challenge 18: create a shot from the tip of the ship if the waiting time has passed. Otherwise, return None"""
         if now - self.last_shot_time < SHOOT_COOLDOWN:
-            return None  # Todavía no puede volver a disparar
+            return None  # Cannot shoot again yet
         self.last_shot_time = now
         return Bullet(self.rect.centerx, self.rect.top, BULLET_SPEED)
 
     def reset_position(self):
-        """Devuelve al jugador a su posición inicial"""
+        """Move the player back to their starting position"""
         self.rect.topleft = self.start_position
 
     def change_speed(self, amount):
-        """Cambia la velocidad en la cantidad indicada, sin salirse de los límites mínimo y máximo"""
+        """Change the speed by the given amount, without going outside the minimum and maximum limits"""
         self.speed = max(PLAYER_MIN_SPEED, min(PLAYER_MAX_SPEED, self.speed + amount))
 
     def reset_speed(self):
-        """Restaura la velocidad inicial del jugador"""
+        """Restore the player's starting speed"""
         self.speed = self.start_speed
 
     def is_alive(self):
-        """Devuelve True mientras al jugador le queden vidas"""
+        """Return True while the player has lives left"""
         return self.lives > 0
 
     def is_invulnerable(self, now):
-        """Devuelve True si el jugador no puede recibir daño en el tiempo de partida indicado"""
+        """Return True if the player cannot be damaged at the given game time"""
         return now < self.invulnerable_until or self.has_shield(now)
 
     def has_shield(self, now):
-        """Devuelve True mientras el power-up de escudo esté activo"""
+        """Return True while the shield power-up is active"""
         return now < self.shield_until
 
     def current_speed(self):
-        """Velocidad base más el aumento temporal, si lo hay"""
+        """Base speed plus the temporary boost, if any"""
         return self.speed + self.speed_boost
 
     def activate_speed_boost(self, now):
-        """Aumenta la velocidad temporalmente (power-up de velocidad)"""
+        """Increase the speed temporarily (speed power-up)"""
         self.speed_boost = SPEED_BOOST_AMOUNT
         self.speed_boost_until = now + POWERUP_DURATION
 
     def activate_shield(self, now):
-        """Hace al jugador invulnerable temporalmente (power-up de escudo)"""
+        """Make the player invulnerable temporarily (shield power-up)"""
         self.shield_until = now + POWERUP_DURATION
 
     def add_life(self):
-        """Recupera una vida, sin pasar nunca del máximo (power-up de vida)"""
+        """Get back one life, never going over the maximum (life power-up)"""
         self.lives = min(PLAYER_MAX_LIVES, self.lives + 1)
 
     def update_effects(self, now):
-        """Quita los efectos temporales cuya duración ha terminado"""
+        """Remove the temporary effects whose time has run out"""
         if self.speed_boost and now >= self.speed_boost_until:
             self.speed_boost = 0
-        # El escudo no necesita limpieza: has_shield() compara con shield_until en cada fotograma
+        # The shield needs no cleanup: has_shield() compares with shield_until every frame
 
     def reset_effects(self):
-        """Quita todos los efectos de los power-ups"""
+        """Remove all power-up effects"""
         self.speed_boost = 0
         self.speed_boost_until = 0
         self.shield_until = 0
 
     def take_hit(self, now):
-        """Pierde una vida salvo que sea invulnerable. Devuelve True si se ha perdido una vida"""
+        """Lose a life unless invulnerable. Return True if a life was lost"""
         if self.is_invulnerable(now):
             return False
         self.lives -= 1
@@ -124,19 +124,19 @@ class Player:
         return True
 
     def reset_lives(self):
-        """Restaura las vidas iniciales y quita cualquier invulnerabilidad"""
+        """Restore the starting lives and remove any invulnerability"""
         self.lives = PLAYER_LIVES
         self.invulnerable_until = 0
 
     def keep_inside_screen(self):
-        """Limita el rect del jugador para que nunca salga de la ventana"""
+        """Limit the player's rect so it never leaves the window"""
         self.rect.clamp_ip(pygame.Rect(0, 0, WIDTH, HEIGHT))
 
     def draw(self, surface, now=0):
-        """Dibuja al jugador en la superficie indicada, parpadeando mientras es invulnerable"""
-        # Solo parpadea con la invulnerabilidad tras un golpe; el escudo se muestra con un contorno
+        """Draw the player on the given surface, blinking while invulnerable"""
+        # It only blinks with the invulnerability after a hit; the shield is shown with an outline
         if now < self.invulnerable_until and (now // BLINK_INTERVAL) % 2 == 0:
-            return  # No se dibuja en intervalos alternos para crear el efecto de parpadeo
+            return  # Not drawn on alternate intervals to create the blinking effect
         surface.blit(self.image, self.rect)
         if self.has_shield(now):
             pygame.draw.rect(surface, (255, 255, 255), self.rect.inflate(12, 12), 3)

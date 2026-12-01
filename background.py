@@ -3,22 +3,22 @@ from assets import load_image
 
 
 class Background:
-    """Fondo del juego: una imagen pequeña repetida (en mosaico) hasta cubrir toda la ventana"""
+    """Game background: a small image repeated (tiled) until it covers the whole window"""
 
     def __init__(self, image_name=BACKGROUND_IMAGE):
         self.image = load_image(image_name)
-        self.tile_width = self.image.get_width()  # Ancho de cada baldosa del mosaico
-        self.tile_height = self.image.get_height()  # Alto de cada baldosa del mosaico
-        self.offset = 0  # Reto 23: cuántos píxeles ha bajado ya el fondo
+        self.tile_width = self.image.get_width()  # Width of each tile
+        self.tile_height = self.image.get_height()  # Height of each tile
+        self.offset = 0  # Challenge 23: how many pixels the background has moved down
 
     def update(self):
-        """Reto 23: baja el fondo un poco en cada fotograma para dar sensación de avanzar por el espacio"""
-        # Al llegar al alto de una baldosa vuelve a 0: como el mosaico se repite, el salto no se nota
+        """Challenge 23: move the background down a little every frame to feel like flying through space"""
+        # When it reaches the height of a tile it goes back to 0: since the tiles repeat, the jump is not visible
         self.offset = (self.offset + BACKGROUND_SCROLL_SPEED) % self.tile_height
 
     def draw(self, surface):
-        """Dibuja la imagen repetida en filas y columnas hasta llenar la ventana"""
-        # Reto 23: la primera fila empieza una baldosa por encima de la ventana, para que no quede un hueco arriba al bajar
+        """Draw the image repeated in rows and columns until the window is full"""
+        # Challenge 23: the first row starts one tile above the window, so no gap appears at the top while scrolling
         for x in range(0, WIDTH, self.tile_width):
             for y in range(self.offset - self.tile_height, HEIGHT, self.tile_height):
                 surface.blit(self.image, (x, y))

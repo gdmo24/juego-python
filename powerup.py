@@ -7,13 +7,13 @@ from config import *
 
 
 class PowerUp:
-    """Un objeto especial que cae por la pantalla y da un efecto al jugador que lo recoge"""
+    """A special object that falls down the screen and gives an effect to the player who collects it"""
 
-    SPEED = "speed"    # Aumento temporal de velocidad
-    LIFE = "life"      # Recupera una vida
-    SHIELD = "shield"  # Invulnerabilidad temporal
+    SPEED = "speed"    # Temporary speed boost
+    LIFE = "life"      # Gets back one life
+    SHIELD = "shield"  # Temporary invulnerability
 
-    # Color y letra que se muestran para cada tipo de power-up
+    # Colour and letter shown for each type of power-up
     STYLES = {
         SPEED: ((255, 215, 0), "S"),
         LIFE: ((0, 220, 90), "L"),
@@ -27,22 +27,22 @@ class PowerUp:
     }
 
     def __init__(self):
-        self.kind = random.choice(list(self.IMAGES))  # Efecto aleatorio
+        self.kind = random.choice(list(self.IMAGES))  # Random effect
         self.image = load_image(self.IMAGES[self.kind], width=POWERUP_SIZE)
         x = random.randint(0, WIDTH - self.image.get_width())
         self.rect = self.image.get_rect(bottomleft=(x, 0))
         self.speed = POWERUP_FALL_SPEED
 
     def move(self):
-        """Mueve el power-up hacia abajo por la pantalla"""
+        """Move the power-up down the screen"""
         self.rect.y += self.speed
 
     def is_off_screen(self):
-        """Comprueba si el power-up ha salido de la pantalla"""
+        """Check if the power-up has left the screen"""
         return self.rect.y > HEIGHT
 
     def apply(self, player, now):
-        """Da el efecto de este power-up al jugador en el tiempo de partida indicado"""
+        """Give this power-up's effect to the player at the given game time"""
         if self.kind == self.SPEED:
             player.activate_speed_boost(now)
         elif self.kind == self.LIFE:
@@ -51,5 +51,5 @@ class PowerUp:
             player.activate_shield(now)
 
     def draw(self, surface, font):
-        """Dibuja el power-up como un círculo con su letra, para distinguirlo de los obstáculos cuadrados"""
+        """Draw the power-up icon on the given surface"""
         surface.blit(self.image, self.rect)

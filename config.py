@@ -1,47 +1,47 @@
-# Constantes del juego
+# Game constants
 WIDTH = 800
 HEIGHT = 600
 FPS = 60
-BACKGROUND_COLOR = (0, 0, 0)  # Fondo negro
-BACKGROUND_IMAGE = "darkPurple.png"  # Reto 17: imagen que se repite como fondo del juego
-BACKGROUND_SCROLL_SPEED = 1  # Reto 23: píxeles que baja el fondo en cada fotograma
-PLAYER_COLOR = (60, 140, 255)  # Jugador azul
-PLAYER_COLOR2 = (255, 140, 60)  # Jugador naranja
-PLAYER_SPEED = 6  # Velocidad de movimiento del jugador
-PLAYER_MIN_SPEED = 2  # Velocidad mínima alcanzable con la tecla -
-PLAYER_MAX_SPEED = 12  # Velocidad máxima alcanzable con la tecla +
-PLAYER_SPEED_STEP = 1  # Cambio de velocidad por cada pulsación
-PLAYER_LIVES = 3  # Vidas con las que empieza cada jugador
-INVULNERABILITY_TIME = 2000  # Milisegundos de invulnerabilidad tras recibir un golpe
-BLINK_INTERVAL = 100  # Milisegundos entre parpadeos mientras es invulnerable
-PLAYER_MAX_LIVES = 5  # Las vidas nunca superan este valor con los power-ups
+BACKGROUND_COLOR = (0, 0, 0)  # Black background
+BACKGROUND_IMAGE = "darkPurple.png"  # Challenge 17: image repeated as the game background
+BACKGROUND_SCROLL_SPEED = 1  # Challenge 23: pixels the background moves down each frame
+PLAYER_COLOR = (60, 140, 255)  # Blue player
+PLAYER_COLOR2 = (255, 140, 60)  # Orange player
+PLAYER_SPEED = 6  # Player movement speed
+PLAYER_MIN_SPEED = 2  # Minimum speed reachable with the - key
+PLAYER_MAX_SPEED = 12  # Maximum speed reachable with the + key
+PLAYER_SPEED_STEP = 1  # Speed change per key press
+PLAYER_LIVES = 3  # Lives each player starts with
+INVULNERABILITY_TIME = 2000  # Milliseconds of invulnerability after being hit
+BLINK_INTERVAL = 100  # Milliseconds between blinks while invulnerable
+PLAYER_MAX_LIVES = 5  # Lives never go above this value with power-ups
 
-# Disparos del jugador (Reto 18)
-BULLET_IMAGE = "laserBlue01.png"  # Imagen del láser del jugador
-BULLET_SPEED = -10  # Píxeles por fotograma (negativo = hacia arriba)
-SHOOT_COOLDOWN = 150  # Milisegundos mínimos entre dos disparos del mismo jugador
-METEOR_POINTS = 5  # Puntos extra por destruir un meteorito
+# Player shots (Challenge 18)
+BULLET_IMAGE = "laserBlue01.png"  # Player laser image
+BULLET_SPEED = -10  # Pixels per frame (negative = upwards)
+SHOOT_COOLDOWN = 150  # Minimum milliseconds between two shots of the same player
+METEOR_POINTS = 5  # Extra points for destroying a meteor
 
-# Naves enemigas (Reto 22)
+# Enemy ships (Challenge 22)
 ENEMY_IMAGES = ["enemyBlack1.png", "enemyBlue2.png", "enemyGreen3.png", "enemyRed4.png"]
-ENEMY_WIDTH = 55  # Ancho al que se escala la nave enemiga
-ENEMY_SPEED = 2  # Píxeles por fotograma al bajar y al moverse de lado
-ENEMY_MIN_Y = 40  # Altura mínima a la que patrullan
-ENEMY_MAX_Y = 200  # Altura máxima a la que patrullan
-ENEMY_LIVES = 2  # Disparos que aguanta cada nave
-ENEMY_SPAWN_DELAY = 7000  # Milisegundos de partida entre la aparición de dos naves
-ENEMY_MAX_COUNT = 3  # Naves enemigas como máximo a la vez en pantalla
-ENEMY_SHOOT_DELAY = 1800  # Milisegundos entre dos disparos de la misma nave
-ENEMY_BULLET_IMAGE = "laserRed01.png"  # Imagen del láser enemigo
-ENEMY_BULLET_SPEED = 6  # Píxeles por fotograma (positivo = hacia abajo)
-ENEMY_POINTS = 15  # Puntos por destruir una nave enemiga
+ENEMY_WIDTH = 55  # Width the enemy ship is scaled to
+ENEMY_SPEED = 2  # Pixels per frame when moving down and sideways
+ENEMY_MIN_Y = 40  # Minimum patrol height
+ENEMY_MAX_Y = 200  # Maximum patrol height
+ENEMY_LIVES = 2  # Shots each ship can take
+ENEMY_SPAWN_DELAY = 7000  # Game milliseconds between two ships appearing
+ENEMY_MAX_COUNT = 3  # Maximum number of enemy ships on screen at the same time
+ENEMY_SHOOT_DELAY = 1800  # Milliseconds between two shots of the same ship
+ENEMY_BULLET_IMAGE = "laserRed01.png"  # Enemy laser image
+ENEMY_BULLET_SPEED = 6  # Pixels per frame (positive = downwards)
+ENEMY_POINTS = 15  # Points for destroying an enemy ship
 
-# Niveles (Reto 24): cada nivel tiene su fondo y su dificultad
-#   background: imagen de fondo
-#   spawn_delay: milisegundos entre meteoritos al empezar el nivel
-#   meteor_speed: velocidad mínima y máxima de caída de los meteoritos
-#   enemy_spawn_delay: milisegundos entre la aparición de dos naves enemigas
-#   enemy_shoot_delay: milisegundos entre dos disparos de la misma nave
+# Levels (Challenge 24): each level has its own background and difficulty
+#   background: background image
+#   spawn_delay: milliseconds between meteors at the start of the level
+#   meteor_speed: minimum and maximum falling speed of the meteors
+#   enemy_spawn_delay: milliseconds between two enemy ships appearing
+#   enemy_shoot_delay: milliseconds between two shots of the same ship
 LEVELS = [
     {"name": "Level 1", "background": "blue.png", "spawn_delay": 600,
      "meteor_speed": (2, 5), "enemy_spawn_delay": 12000, "enemy_shoot_delay": 2500},
@@ -53,45 +53,45 @@ LEVELS = [
      "meteor_speed": (3, 8), "enemy_spawn_delay": 5000, "enemy_shoot_delay": 1200},
 ]
 
-PROGRESS_FILE = "progress.txt"  # Reto 27: archivo donde se guarda el nivel más alto desbloqueado
-LEVEL_DURATION = 90000  # Reto 25: milisegundos que hay que aguantar para terminar un nivel (1 min 30 s)
+PROGRESS_FILE = "progress.txt"  # Challenge 27: file where the highest unlocked level is saved
+LEVEL_DURATION = 90000  # Challenge 25: milliseconds you must survive to finish a level (1 min 30 s)
 
-# Sonidos (Reto 19)
-SHOOT_SOUND = "sfx_laser1.ogg"  # Al disparar
-EXPLOSION_SOUND = "sfx_twoTone.ogg"  # Al destruir un meteorito
-DAMAGE_SOUND = "sfx_shieldDown.ogg"  # Cuando un jugador pierde una vida
-LEVEL_COMPLETE_SOUND = "sfx_shieldUp.ogg"  # Reto 25: al terminar un nivel
-SOUND_VOLUME = 0.4  # Volumen de los efectos, de 0.0 a 1.0
+# Sounds (Challenge 19)
+SHOOT_SOUND = "sfx_laser1.ogg"  # When shooting
+EXPLOSION_SOUND = "sfx_twoTone.ogg"  # When destroying a meteor
+DAMAGE_SOUND = "sfx_shieldDown.ogg"  # When a player loses a life
+LEVEL_COMPLETE_SOUND = "sfx_shieldUp.ogg"  # Challenge 25: when a level is finished
+SOUND_VOLUME = 0.4  # Sound effects volume, from 0.0 to 1.0
 
 # Power-ups
-POWERUP_SPAWN_DELAY = 8000  # Milisegundos de partida entre power-ups
-POWERUP_SIZE = 30  # Diámetro del power-up en píxeles
-POWERUP_FALL_SPEED = 3  # Píxeles por fotograma
-POWERUP_DURATION = 5000  # Milisegundos que duran los efectos temporales (velocidad, escudo)
-SPEED_BOOST_AMOUNT = 4  # Velocidad extra que da el power-up de velocidad
+POWERUP_SPAWN_DELAY = 8000  # Game milliseconds between power-ups
+POWERUP_SIZE = 30  # Power-up diameter in pixels
+POWERUP_FALL_SPEED = 3  # Pixels per frame
+POWERUP_DURATION = 5000  # Milliseconds the temporary effects last (speed, shield)
+SPEED_BOOST_AMOUNT = 4  # Extra speed given by the speed power-up
 
-OBSTACLE_MIN_SIZE = 20  # Tamaño mínimo del obstáculo en píxeles
-OBSTACLE_MAX_SIZE = 70  # Tamaño máximo del obstáculo en píxeles
+OBSTACLE_MIN_SIZE = 20  # Minimum obstacle size in pixels
+OBSTACLE_MAX_SIZE = 70  # Maximum obstacle size in pixels
 
 OBSTACLES_COLORS = [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 0), (255, 0, 255), (0, 255, 255)]
 
-SPAWN_OBSTACLE_DELAY = 500  # Milisegundos
+SPAWN_OBSTACLE_DELAY = 500  # Milliseconds
 
-# Dificultad creciente
-POINTS_PER_DIFFICULTY_LEVEL = 10  # Cada estos puntos aumenta la frecuencia de aparición
-SPAWN_DELAY_DECREASE = 50  # Milisegundos que se restan al retardo de aparición por nivel
-MIN_SPAWN_OBSTACLE_DELAY = 150  # El retardo de aparición nunca baja de este valor (milisegundos)
+# Increasing difficulty
+POINTS_PER_DIFFICULTY_LEVEL = 10  # Every this many points the spawn rate increases
+SPAWN_DELAY_DECREASE = 50  # Milliseconds subtracted from the spawn delay per level
+MIN_SPAWN_OBSTACLE_DELAY = 150  # The spawn delay never goes below this value (milliseconds)
 
-# Récords guardados
-SCORES_FILE = "scores.txt"  # Archivo donde se guardan las puntuaciones
-TOP_SCORES_COUNT = 5  # Cuántas puntuaciones se muestran en la pantalla de inicio
-MAX_NAME_LENGTH = 12  # Número máximo de caracteres del nombre del jugador
-DEFAULT_PLAYER_NAME = "Player"  # Nombre que se guarda si el jugador lo deja vacío
+# Saved high scores
+SCORES_FILE = "scores.txt"  # File where the scores are saved
+TOP_SCORES_COUNT = 5  # How many scores are shown on the start screen
+MAX_NAME_LENGTH = 12  # Maximum number of characters in the player name
+DEFAULT_PLAYER_NAME = "Player"  # Name saved if the player leaves it empty
 
-# Sprites de los jugadores
+# Player sprites
 PLAYER_IMAGE = "playerShip3_red.png"
 PLAYER_IMAGE2 = "playerShip3_green.png"
-PLAYER_WIDTH = 60  # Ancho al que se escala el sprite del jugador
+PLAYER_WIDTH = 60  # Width the player sprite is scaled to
 
 #Obstacle sprites
 
@@ -100,13 +100,13 @@ METEOR_IMAGES = ["meteorBrown_big1.png", "meteorBrown_big2.png",
                  "meteorBrown_small1.png", "meteorBrown_small2.png"]
 
 
-# Reto 21: meteoritos que se parten
-METEOR_SPLIT_MIN_SIZE = 40  # Los meteoritos de este tamaño o más se parten en dos al dispararles
-FRAGMENT_SIDE_SPEED = 2  # Píxeles por fotograma que se separan los trozos hacia los lados
+# Challenge 21: meteors that split
+METEOR_SPLIT_MIN_SIZE = 40  # Meteors of this size or bigger split in two when shot
+FRAGMENT_SIDE_SPEED = 2  # Pixels per frame the fragments move apart sideways
 METEOR_FRAGMENT_IMAGES = ["meteorBrown_small1.png", "meteorBrown_small2.png",
                           "meteorBrown_tiny1.png", "meteorBrown_tiny2.png"]
 
-METEOR_MAX_ROTATION_SPEED = 3  # Reto 20: grados por fotograma que gira, como mucho, un meteorito
+METEOR_MAX_ROTATION_SPEED = 3  # Challenge 20: maximum degrees per frame a meteor rotates
 
 #Powerup Sprites
 

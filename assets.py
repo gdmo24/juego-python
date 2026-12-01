@@ -2,33 +2,33 @@ import os
 
 import pygame
 
-# Caché de imágenes ya cargadas, indexada por (nombre de archivo, ancho).
+# Cache of images already loaded, indexed by (file name, width).
 _image_cache = {}
 
-# Ruta absoluta a la carpeta "assets" junto a este archivo, para que los
-# recursos se carguen bien sin importar desde qué carpeta se lance el juego.
+# Absolute path to the "assets" folder next to this file, so that
+# resources load correctly no matter which folder the game is launched from.
 ASSETS_PATH = os.path.join(os.path.dirname(__file__), "assets")
 
 def find_image(filename):
-    """Devuelve la ruta completa de un recurso buscándolo en todas las subcarpetas de assets."""
-    # Recorre la carpeta assets de forma recursiva; os.walk devuelve cada carpeta con sus archivos.
+    """Return the full path of a resource by searching every subfolder of assets."""
+    # Walk the assets folder recursively; os.walk returns each folder with its files.
     for folder, subfolders, files in os.walk(ASSETS_PATH):
-        # Devuelve la primera coincidencia encontrada.
+        # Return the first match found.
         if filename in files:
             return os.path.join(folder, filename)
-    # Ninguna carpeta contiene el archivo: lanza un error en vez de devolver None.
+    # No folder contains the file: raise an error instead of returning None.
     raise FileNotFoundError(f"Asset '{filename}' not found in assets folder.")
 
 
 def load_image(filename, width=None):
-    """Carga una imagen con transparencia. Si se indica width, la escala a ese ancho manteniendo la proporción."""
+    """Load an image with transparency. If width is given, scale it to that width keeping its proportions."""
     key = (filename, width)
-    # Solo se carga del disco la primera vez; después se reutiliza la de la caché.
+    # Only load from disk the first time; after that, reuse the cached one.
     if key not in _image_cache:
-        # convert_alpha() conserva la transparencia y acelera el dibujado.
+        # convert_alpha() keeps the transparency and speeds up drawing.
         image = pygame.image.load(find_image(filename)).convert_alpha()
         if width is not None:
-            # Calcula el alto a partir del ancho para no deformar la imagen.
+            # Work out the height from the width so the image is not stretched.
             aspect_ratio = image.get_height() / image.get_width()
             height = int(width * aspect_ratio)
             image = pygame.transform.scale(image, (width, height))
