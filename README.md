@@ -217,3 +217,35 @@ Los récords se guardan en el archivo `scores.txt`. Al terminar cada partida se 
 - Al iniciar el juego se lee el fichero y la pantalla de selección de jugadores muestra el **TOP 5**. Tras guardar se vuelve a leer, así que la nueva puntuación aparece en el ranking al volver a esa pantalla.
 - El **High Score** del Reto 9 se inicializa ahora con la mejor puntuación del fichero, de modo que se conserva también entre ejecuciones.
 - `scores.txt` se añade a `.gitignore`, ya que son datos locales de cada equipo.
+
+### Reto 14 — Sprite del jugador
+
+Las naves de los jugadores dejan de ser cuadrados de color y se dibujan con imágenes del paquete **Space Shooter Remastered de Kenney** (licencia CC0, ver `assets/license.txt`), guardado en la carpeta `assets/`.
+
+- Nuevo módulo `assets.py`:
+  - `find_image(filename)` busca el archivo por su nombre en `assets/` y todas sus subcarpetas con `os.walk()`, así en `config.py` basta con poner el nombre.
+  - `load_image(filename, width)` carga la imagen con `convert_alpha()` (para mantener la transparencia) y, si se indica `width`, la escala a ese ancho sin deformarla.
+  - Las imágenes cargadas se guardan en una caché, de modo que cada archivo se lee del disco una sola vez.
+- Nuevas constantes en `config.py`: `PLAYER_IMAGE` (nave roja del jugador 1), `PLAYER_IMAGE2` (nave verde del jugador 2) y `PLAYER_WIDTH` (60 px).
+- `Player` recibe `image_name`, su `rect` toma el tamaño de la imagen y `draw()` usa `surface.blit()`. El parpadeo y el contorno del escudo funcionan igual.
+
+### Reto 15 — Meteoritos
+
+Los obstáculos pasan a ser meteoritos.
+
+- Nueva constante `METEOR_IMAGES` en `config.py` con 6 meteoritos marrones de distintos tamaños.
+- Cada `Obstacle` elige una imagen al azar con `random.choice()` y la carga con `load_image()` usando como ancho su tamaño aleatorio (Reto 2).
+- El `rect` toma el tamaño de la imagen y empieza justo encima de la pantalla con `bottomleft=(x, 0)`.
+
+### Reto 16 — Iconos de los power-ups
+
+Los power-ups muestran un icono de su efecto en lugar de un círculo con una letra.
+
+| Objeto  | Imagen                   | Efecto                         |
+|---------|--------------------------|--------------------------------|
+| Speed   | `powerupYellow_bolt.png` | +4 de velocidad durante 5 s.   |
+| Life    | `pill_green.png`         | Recupera una vida (máximo 5).  |
+| Shield  | `powerupBlue_shield.png` | Escudo durante 5 s.            |
+
+- Nuevas constantes en `config.py`: `SPEED_POWERUP_IMAGE`, `LIFE_POWERUP_IMAGE` y `SHIELD_POWERUP_IMAGE`.
+- `PowerUp` tiene el diccionario `IMAGES`, que asocia cada tipo con su imagen, y `draw()` dibuja el icono con `surface.blit()`.
