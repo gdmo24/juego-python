@@ -38,13 +38,31 @@ Repo del profesor:   https://github.com/sergiobanderas/SpaceInvaders_PyGame  (re
 [ ] Subirlo a mi GitHub:  git push
 
 
-4. RETOS PENDIENTES
--------------------
-[ ] Reto 14 - (pendiente de enunciado)
-[ ] Reto 15 - (pendiente de enunciado)
+4. RETOS
+--------
+[x] Retos 14-16 - Sprites de jugador, meteoritos y power-ups (traídos del profesor)
+[x] Reto 17 - Fondo del juego
+[x] Reto 18 - Disparar y destruir meteoritos (puntos extra)
+[x] Reto 19 - Sonidos: disparo, explosión y daño
+[x] Reto 20 - Meteoritos que giran y colisiones precisas
+[x] Reto 21 - Meteoritos que se parten
+[x] Reto 22 - Naves enemigas que disparan
+[x] Reto 23 - Fondo en movimiento
+[x] Reto 24 - (Opcional) 4 niveles
+[x] Reto 25 - (Opcional) Terminar un nivel aguantando 1:30
+[x] Reto 26 - (Opcional) Menú inicial para elegir nivel
+[x] Reto 27 - (Opcional) Desbloquear el nivel siguiente al terminar el anterior
 
 
-5. COMANDOS ÚTILES
+5. ENTREGA
+----------
+[ ] Subir los commits a GitHub:  git push
+[ ] Grabar un gameplay en .mp4 (Windows + Alt + R) de menos de 10 MB
+[ ] Meter el vídeo en el README: editar README.md en GitHub, borrar VIDEO_AQUI y arrastrar el .mp4
+[ ] Entregar el enlace del repositorio en Classroom
+
+
+6. COMANDOS ÚTILES
 ------------------
 py .\main.py               -> ejecutar el juego
 git status                 -> ver qué archivos he cambiado

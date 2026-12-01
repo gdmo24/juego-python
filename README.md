@@ -1,64 +1,77 @@
 # SpaceInvaders_PyGame
 
-Juego arcade 2D desarrollado en Python con [Pygame](https://www.pygame.org/). Actualmente es un prototipo de esquivar obstáculos que servirá de base para un juego de tipo *shoot 'em up* espacial.
+Juego arcade 2D de naves desarrollado en Python con [Pygame](https://www.pygame.org/). Hay que esquivar y destruir meteoritos y naves enemigas y aguantar 1 minuto y 30 segundos para superar cada uno de los 4 niveles.
+
+## Gameplay
+
+<!-- Sustituye esta línea por el vídeo: en GitHub, edita el README y arrastra aquí el archivo .mp4 -->
+VIDEO_AQUI
 
 ## Características
 
-- Ventana de 800×600 a 60 FPS.
-- **Pantalla inicial** para elegir **1 o 2 jugadores**.
-- Hasta **dos jugadores** en el mismo teclado:
-  - Jugador 1 (azul): se mueve con las **flechas**.
-  - Jugador 2 (naranja): se mueve con **W A S D** (más lento).
-- **Obstáculos** que caen desde la parte superior:
-  - Aparecen inicialmente cada 500 ms en una posición horizontal aleatoria.
-  - Color y velocidad aleatorios.
-  - Se eliminan al salir de la pantalla.
-- **Puntuación**: +1 por cada obstáculo esquivado que sale de la pantalla.
+- Ventana de 800×600 a 60 FPS, con **fondo del espacio en movimiento**.
+- **Menú inicial**: se elige **1 o 2 jugadores** y después el **nivel**.
+- **4 niveles** con fondo y dificultad propios. Cada nivel se supera **aguantando 1:30** y desbloquea el siguiente; el progreso se guarda en `progress.txt`.
+- Hasta **dos jugadores** en el mismo teclado, con naves dibujadas con sprites:
+  - Jugador 1 (rojo): se mueve con las **flechas** y dispara con **ESPACIO**.
+  - Jugador 2 (verde): se mueve con **W A S D** (más lento) y dispara con **SHIFT izquierdo**.
+- **Meteoritos** que caen girando, con tamaño, imagen y velocidad aleatorios. Los grandes **se parten en dos** al dispararles.
+- **Naves enemigas** que patrullan de lado a lado y **disparan** láseres.
+- **Colisiones precisas** píxel a píxel con máscaras.
+- **Sonidos** de disparo, explosión, daño y nivel superado.
+- **Puntuación**: +1 por meteorito esquivado, +5 por meteorito destruido y +15 por nave enemiga destruida.
 - **Pausa** con la tecla ESC.
-- **Tiempo de supervivencia** en segundos, que se congela en pausa y en Game Over.
-- **Dificultad progresiva**: cada 10 puntos los obstáculos aparecen 50 ms antes (mínimo 150 ms).
+- **Tiempo de supervivencia** y tiempo que falta para terminar el nivel.
+- **Dificultad progresiva**: cada 10 puntos los meteoritos aparecen 50 ms antes (mínimo 150 ms).
 - **Velocidad ajustable** del jugador 1 con + y − (entre 2 y 12).
-- **Récord de puntuación** (*High Score*) que se conserva entre partidas.
+- **Sistema de vidas**: 3 vidas por jugador y 2 s de invulnerabilidad (parpadeo) tras cada impacto.
+- **Power-ups** cada 8 s: velocidad temporal, vida extra o escudo.
 - **Ranking guardado en `scores.txt`**: al terminar se pide el nombre y la pantalla inicial muestra el TOP 5.
-- **Sistema de vidas**: cada jugador tiene 3 vidas y 2 s de invulnerabilidad (parpadeo) tras cada impacto.
-- **Power-ups** cada 8 s: velocidad temporal (S), vida extra (L) o escudo de invulnerabilidad (I).
-- **Game Over** cuando todos los jugadores activos se quedan sin vidas.
-- **Reinicio** de la partida con la tecla R tras el Game Over.
-- Configuración centralizada en `config.py` (tamaño, FPS, colores, velocidades, frecuencia de aparición).
+- **Reinicio** con la tecla R al terminar la partida.
+- Configuración centralizada en `config.py`.
 
 ## Estructura
 
-| Archivo        | Descripción                                             |
-|----------------|---------------------------------------------------------|
-| `main.py`      | Inicialización, bucle principal, colisiones y HUD.      |
-| `config.py`    | Constantes del juego.                                   |
-| `player.py`    | Clase `Player`: movimiento (flechas / WASD) y dibujado. |
-| `obstacle.py`  | Clase `Obstacle`: creación aleatoria, caída y dibujado. |
-| `powerup.py`   | Clase `PowerUp`: objetos especiales y sus efectos.      |
-| `scores.py`    | Lectura y guardado de récords en `scores.txt`.          |
+| Archivo         | Descripción                                                        |
+|-----------------|--------------------------------------------------------------------|
+| `main.py`       | Inicialización, menús, bucle principal, colisiones y marcador.     |
+| `config.py`     | Constantes del juego y ajustes de cada nivel.                      |
+| `assets.py`     | Búsqueda y carga de imágenes de la carpeta `assets/`.              |
+| `background.py` | Clase `Background`: fondo en mosaico que se desplaza.              |
+| `player.py`     | Clase `Player`: movimiento, disparo, vidas y efectos.              |
+| `bullet.py`     | Clase `Bullet`: disparos del jugador y de los enemigos.            |
+| `obstacle.py`   | Clase `Obstacle`: meteoritos que giran y se parten.                |
+| `enemy.py`      | Clase `Enemy`: naves enemigas que patrullan y disparan.            |
+| `powerup.py`    | Clase `PowerUp`: objetos especiales y sus efectos.                 |
+| `collision.py`  | Colisiones precisas píxel a píxel con máscaras.                    |
+| `sounds.py`     | Carga y reproducción de los efectos de sonido.                     |
+| `scores.py`     | Lectura y guardado de récords en `scores.txt`.                     |
+| `progress.py`   | Lectura y guardado de los niveles desbloqueados en `progress.txt`. |
 
 ## Requisitos e instalación
 
 - Python 3.8+
-- Pygame
+- Pygame (en Windows, si `pip install pygame` da error, se usa **pygame-ce**)
 
-```bash
-pip install pygame
-python main.py
+```powershell
+py -m pip install pygame-ce
+py .\main.py
 ```
 
 ## Controles
 
-| Acción                 | Jugador 1 | Jugador 2 |
-|------------------------|-----------|-----------|
-| Mover arriba/abajo     | ↑ / ↓     | W / S     |
-| Mover izquierda/derecha| ← / →     | A / D     |
-| Pausar / continuar     | ESC       | ESC       |
-| Reiniciar (en Game Over) | R       | R         |
-| Velocidad + / −        | + / −     | —         |
-| Elegir jugadores (inicio) | 1 / 2  | —         |
-| Escribir nombre (fin)  | Teclado + ENTER | — |
-| Salir                  | Cerrar ventana | |
+| Acción                       | Jugador 1        | Jugador 2      |
+|------------------------------|------------------|----------------|
+| Mover arriba/abajo           | ↑ / ↓            | W / S          |
+| Mover izquierda/derecha      | ← / →            | A / D          |
+| Disparar                     | ESPACIO          | SHIFT izquierdo |
+| Pausar / continuar           | ESC              | ESC            |
+| Velocidad + / −              | + / −            | —              |
+| Elegir jugadores (inicio)    | 1 / 2            | —              |
+| Elegir nivel (menú)          | 1 a 4            | —              |
+| Escribir nombre (fin)        | Teclado + ENTER  | —              |
+| Reiniciar (al terminar)      | R                | R              |
+| Salir                        | Cerrar ventana   |                |
 
 ## Retos
 
