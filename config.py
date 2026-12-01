@@ -64,6 +64,12 @@ METEOR_IMAGES = ["meteorBrown_big1.png", "meteorBrown_big2.png",
                  "meteorBrown_small1.png", "meteorBrown_small2.png"]
 
 
+# Reto 21: meteoritos que se parten
+METEOR_SPLIT_MIN_SIZE = 40  # Los meteoritos de este tamaño o más se parten en dos al dispararles
+FRAGMENT_SIDE_SPEED = 2  # Píxeles por fotograma que se separan los trozos hacia los lados
+METEOR_FRAGMENT_IMAGES = ["meteorBrown_small1.png", "meteorBrown_small2.png",
+                          "meteorBrown_tiny1.png", "meteorBrown_tiny2.png"]
+
 METEOR_MAX_ROTATION_SPEED = 3  # Reto 20: grados por fotograma que gira, como mucho, un meteorito
 
 #Powerup Sprites

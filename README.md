@@ -308,3 +308,15 @@ Los meteoritos giran mientras caen y los choques se calculan con los píxeles vi
   1. Primero mira si se tocan los rectángulos con `colliderect()`, que es muy rápido. Si no se tocan, devuelve `False`.
   2. Si se tocan, calcula la distancia entre las dos esquinas (`offset`) y usa `mask.overlap()` para ver si algún píxel visible coincide.
 - En `main.py` los choques jugador-meteorito y disparo-meteorito usan `precise_collision()` en lugar de `colliderect()`.
+
+### Reto 21 — Meteoritos que se parten
+
+Al disparar a un meteorito grande, en lugar de desaparecer se parte en **dos trozos** más pequeños que salen hacia los lados. Los meteoritos pequeños se destruyen sin partirse. Cada meteorito o trozo destruido da los puntos del Reto 18.
+
+- Nuevas constantes en `config.py`: `METEOR_SPLIT_MIN_SIZE` (40 px: a partir de este tamaño se parte), `FRAGMENT_SIDE_SPEED` (2 px por fotograma hacia el lado) y `METEOR_FRAGMENT_IMAGES` (imágenes de meteoritos pequeños para los trozos).
+- Cambios en `Obstacle`:
+  - El constructor tiene parámetros opcionales: `size`, `center`, `side_speed` e `image_name`. Si no se pasan, el meteorito aparece al azar como antes; si se pasan, se crea un trozo en ese punto.
+  - Guarda su `size` y su `side_speed`. `move()` también suma `side_speed` al centro horizontal (`center_x`), así los trozos se separan.
+  - Nuevo método `split()`: si el meteorito mide `METEOR_SPLIT_MIN_SIZE` o más, devuelve una lista con dos trozos de la mitad de tamaño, uno hacia la izquierda (velocidad negativa) y otro hacia la derecha. Si es pequeño, devuelve una lista vacía.
+  - `is_off_screen()` también comprueba los lados, porque los trozos pueden salir por ahí.
+- En `main.py`, al destruir un meteorito se añaden sus trozos a la lista con `obstacles.extend(hit_obstacle.split())`.

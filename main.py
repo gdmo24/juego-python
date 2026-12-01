@@ -174,6 +174,7 @@ while running:
                     break
             if hit_obstacle:
                 obstacles.remove(hit_obstacle)  # El meteorito destruido desaparece
+                obstacles.extend(hit_obstacle.split())  # Reto 21: si era grande, en su lugar aparecen dos trozos
                 play_sound(EXPLOSION_SOUND)  # Reto 19: sonido de explosión
                 score += METEOR_POINTS
                 high_score = max(high_score, score)
