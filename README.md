@@ -388,3 +388,17 @@ Después de elegir el número de jugadores aparece un menú con los 4 niveles. S
   - En el menú se acepta la tecla de cualquier nivel que exista. La lista de teclas válidas se crea con `range(1, len(LEVELS) + 1)`, así funcionaría igual si se añadieran más niveles en `config.py`.
   - Al elegir nivel se guarda en `current_level` (tecla − 1, porque las listas empiezan en 0), se carga su fondo y se ponen a cero los temporizadores de la partida.
   - El menú se dibuja recorriendo `LEVELS` con `enumerate(..., start=1)`, que da el número de cada opción.
+
+### Reto 27 — Desbloquear niveles
+
+Al principio solo se puede jugar el **nivel 1**. Cada vez que se termina un nivel (Reto 25) se desbloquea el siguiente. En el menú del Reto 26, los niveles bloqueados salen en gris con el aviso `(locked)` y sus teclas no hacen nada. El progreso se guarda en el archivo `progress.txt`, así que se conserva aunque se cierre el juego.
+
+- Nueva constante `PROGRESS_FILE` en `config.py` (`progress.txt`).
+- Nuevo módulo `progress.py`, parecido a `scores.py` (Reto 13):
+  - `load_unlocked_level()` lee el número guardado en el archivo. Si el archivo no existe o está estropeado, devuelve 1. Si alguien escribe un número fuera de rango, lo deja entre 1 y el número de niveles.
+  - `save_unlocked_level(level_number)` escribe ese número en el archivo.
+- En `main.py`:
+  - `unlocked_level` guarda el nivel más alto desbloqueado; se lee del archivo al arrancar el juego.
+  - En el menú solo se aceptan las teclas de `1` a `unlocked_level`.
+  - Al terminar un nivel, si el siguiente estaba bloqueado (y existe), se desbloquea y se guarda en el archivo.
+- `progress.txt` se añade a `.gitignore`, igual que `scores.txt`, porque es el progreso de cada ordenador. Para volver a empezar de cero basta con borrar ese archivo.

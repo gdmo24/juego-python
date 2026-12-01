@@ -8,6 +8,7 @@ from background import Background
 from sounds import play_sound
 from collision import precise_collision
 from enemy import Enemy
+from progress import load_unlocked_level, save_unlocked_level
 
 # Inicializa Pygame
 pygame.init()
@@ -24,6 +25,7 @@ player2 = Player(100, 100, PLAYER_COLOR2,2, PLAYER_IMAGE2)  # Crea el objeto del
 
 selecting_players = True  # El juego empieza en la pantalla de selección del número de jugadores
 selecting_level = False  # Reto 26: True mientras se muestra el menú para elegir nivel
+unlocked_level = load_unlocked_level()  # Reto 27: nivel más alto que se puede jugar (se lee de progress.txt)
 num_players = 1  # Número de jugadores elegido en la pantalla de selección (1 o 2)
 active_players = []  # Jugadores que participan en la partida actual
 
@@ -72,7 +74,8 @@ while running:
                 selecting_level = True  # Reto 26: después de elegir jugadores, se elige el nivel
         # Reto 26: menú de niveles: se elige el nivel con las teclas 1 a 4
         elif selecting_level:
-            if event.type == pygame.KEYDOWN and event.unicode in [str(number) for number in range(1, len(LEVELS) + 1)]:
+            # Reto 27: solo se aceptan las teclas de los niveles desbloqueados
+            if event.type == pygame.KEYDOWN and event.unicode in [str(number) for number in range(1, unlocked_level + 1)]:
                 current_level = int(event.unicode) - 1  # La tecla 1 es la posición 0 de LEVELS
                 selecting_level = False
                 # Reto 24: carga los ajustes y el fondo del nivel que se va a jugar
@@ -261,6 +264,11 @@ while running:
             entering_name = True  # También se guarda la puntuación
             player_name = ""
             play_sound(LEVEL_COMPLETE_SOUND)
+            # Reto 27: si era el último nivel desbloqueado (y no el último del juego), se desbloquea el siguiente
+            next_level = current_level + 2  # current_level empieza en 0, así que el nivel siguiente es current_level + 2
+            if next_level > unlocked_level and next_level <= len(LEVELS):
+                unlocked_level = next_level
+                save_unlocked_level(unlocked_level)
 
         # Elimina los obstáculos que han salido de la pantalla
         visible_obstacles = []
@@ -306,9 +314,13 @@ while running:
         title_text = font.render("Choose a level", True, (255, 255, 255))
         screen.blit(title_text, (WIDTH // 2 - title_text.get_width() // 2, 150))
         for number, each_level in enumerate(LEVELS, start=1):
-            option_text = font.render(f"{number}. {each_level['name']}", True, (255, 215, 0))
+            # Reto 27: los niveles bloqueados salen en gris y con un aviso
+            if number <= unlocked_level:
+                option_text = font.render(f"{number}. {each_level['name']}", True, (255, 215, 0))
+            else:
+                option_text = font.render(f"{number}. {each_level['name']}  (locked)", True, (120, 120, 120))
             screen.blit(option_text, (WIDTH // 2 - option_text.get_width() // 2, 180 + number * 50))
-        hint_text = small_font.render(f"Press 1 to {len(LEVELS)}", True, (200, 200, 200))
+        hint_text = small_font.render("Press 1" if unlocked_level == 1 else f"Press 1 to {unlocked_level}", True, (200, 200, 200))
         screen.blit(hint_text, (WIDTH // 2 - hint_text.get_width() // 2, 200 + (len(LEVELS) + 1) * 50))
         pygame.display.flip()
         continue  # No dibuja la partida hasta que se elija el nivel

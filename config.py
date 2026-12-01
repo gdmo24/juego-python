@@ -53,6 +53,7 @@ LEVELS = [
      "meteor_speed": (3, 8), "enemy_spawn_delay": 5000, "enemy_shoot_delay": 1200},
 ]
 
+PROGRESS_FILE = "progress.txt"  # Reto 27: archivo donde se guarda el nivel más alto desbloqueado
 LEVEL_DURATION = 90000  # Reto 25: milisegundos que hay que aguantar para terminar un nivel (1 min 30 s)
 
 # Sonidos (Reto 19)

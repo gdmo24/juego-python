@@ -7,3 +7,5 @@ venv/
 .claude/
 # Local saved scores
 scores.txt
+# Local level progress
+progress.txt
