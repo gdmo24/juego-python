@@ -50,7 +50,76 @@ py .\main.py
 - `scores.py`: guarda las puntuaciones en `scores.txt`.
 - `progress.py`: guarda los niveles desbloqueados en `progress.txt`.
 
-## Retos
+## Retos nuevos
+
+### Reto 17 — Fondo del juego
+
+* He cambiado el fondo negro por una imagen del espacio.
+* La imagen es pequeña, así que la repito por toda la pantalla, como si fueran baldosas.
+* Está en `background.py`.
+
+### Reto 18 — Disparar y destruir meteoritos
+
+* El jugador 1 dispara con Espacio y el jugador 2 con Shift izquierdo.
+* Si un disparo toca un meteorito, el meteorito desaparece y te dan 5 puntos más.
+* Entre un disparo y otro tienen que pasar 150 milisegundos, para que no salgan todos seguidos.
+* Los disparos están en `bullet.py`.
+
+### Reto 19 — Sonidos
+
+* Suena algo cuando disparas, cuando destruyes algo y cuando te quitan una vida.
+* Los sonidos son del paquete de Kenney que está en `assets`.
+* Se cargan en `sounds.py`. Si el ordenador no tiene altavoces, el juego funciona igual.
+
+### Reto 20 — Meteoritos que giran y choques precisos
+
+* Los meteoritos giran mientras caen, cada uno hacia un lado y a una velocidad distinta.
+* Antes el choque se miraba con el rectángulo de la imagen y a veces te daban sin tocarte.
+* Ahora solo cuenta si se tocan las partes que se ven de verdad. Para eso uso las máscaras de Pygame, en `collision.py`.
+
+### Reto 21 — Meteoritos que se parten
+
+* Si le disparas a un meteorito grande, se parte en dos trozos más pequeños.
+* Los trozos salen uno hacia cada lado.
+* Si el meteorito ya es pequeño, se destruye y ya está.
+
+### Reto 22 — Naves enemigas que disparan
+
+* Cada cierto tiempo sale una nave enemiga, baja un poco y se mueve de un lado a otro.
+* Te dispara. Si te da un disparo o chocas con la nave, pierdes una vida.
+* Cada nave aguanta 2 disparos y, si la destruyes, te dan 15 puntos.
+* Las naves enemigas están en `enemy.py`.
+
+### Reto 23 — Fondo en movimiento
+
+* El fondo baja poco a poco y parece que la nave va avanzando.
+* Cuando el juego está en pausa o has perdido, el fondo se para.
+
+### Reto 24 — 4 niveles (opcional)
+
+* Hay 4 niveles y cada uno tiene un fondo distinto.
+* Cada nivel es más difícil que el anterior: salen más meteoritos, caen más rápido y las naves enemigas salen antes y disparan más.
+* Los ajustes de cada nivel están en una lista en `config.py`.
+
+### Reto 25 — Pasar el nivel aguantando 1:30 (opcional)
+
+* Si aguantas 1 minuto y 30 segundos sin perder todas las vidas, pasas el nivel y sale "LEVEL COMPLETE!".
+* Arriba se ve el tiempo que te falta.
+* Al terminar te pide el nombre para guardar la puntuación.
+
+### Reto 26 — Menú para elegir nivel (opcional)
+
+* Después de elegir cuántos jugadores sois, sale un menú con los 4 niveles.
+* Eliges el nivel con las teclas 1 a 4.
+
+### Reto 27 — Desbloquear niveles (opcional)
+
+* Al principio solo puedes jugar el nivel 1.
+* Cuando pasas un nivel, se desbloquea el siguiente.
+* En el menú, los niveles bloqueados salen en gris y no se pueden elegir.
+* El nivel desbloqueado se guarda en `progress.txt`. Si lo borras, vuelves a empezar desde el nivel 1.
+
+## Retos anteriores
 
 ### Reto 1 — Límites de pantalla
 
@@ -108,13 +177,10 @@ Debajo de la puntuación se muestra `Time: Ns`, los segundos que llevan sobreviv
 
 Cada 10 puntos los obstáculos aparecen con más frecuencia: el intervalo de aparición se reduce 50 ms por nivel, sin bajar nunca de 150 ms.
 
-| Puntos  | Intervalo |
-|---------|-----------|
-| 0–9     | 500 ms    |
-| 10–19   | 450 ms    |
-| 20–29   | 400 ms    |
-| …       | …         |
-| 70 o más| 150 ms    |
+* De 0 a 9 puntos: cada 500 ms.
+* De 10 a 19 puntos: cada 450 ms.
+* De 20 a 29 puntos: cada 400 ms.
+* Y así hasta 70 puntos o más: cada 150 ms.
 
 - Nuevas constantes en `config.py`: `POINTS_PER_DIFFICULTY_LEVEL = 10`, `SPAWN_DELAY_DECREASE = 50` y `MIN_SPAWN_OBSTACLE_DELAY = 150`.
 - En cada fotograma, `main.py` calcula:
@@ -174,11 +240,9 @@ Cada jugador empieza con **3 vidas**. Un impacto le quita una vida en lugar de t
 
 Cada 8 segundos de juego cae un objeto especial (un círculo con una letra, para distinguirlo de los obstáculos cuadrados). El primer jugador vivo que lo toca recibe su efecto:
 
-| Objeto | Color    | Efecto                                                          |
-|--------|----------|-----------------------------------------------------------------|
-| **S**  | Amarillo | +4 de velocidad durante 5 s.                                    |
-| **L**  | Verde    | Recupera una vida (máximo 5).                                   |
-| **I**  | Lila     | Escudo: invulnerable durante 5 s (contorno blanco alrededor).   |
+* **S** (amarillo): +4 de velocidad durante 5 s.
+* **L** (verde): recupera una vida (máximo 5).
+* **I** (lila): escudo, invulnerable durante 5 s (contorno blanco alrededor).
 
 - Nueva clase `PowerUp` en el archivo independiente `powerup.py`, con `move()`, `is_off_screen()`, `draw()` y `apply(player, now)`, que aplica el efecto según su tipo (`SPEED`, `LIFE` o `SHIELD`, elegido al azar).
 - Nuevas constantes en `config.py`: `POWERUP_SPAWN_DELAY`, `POWERUP_SIZE`, `POWERUP_FALL_SPEED`, `POWERUP_DURATION`, `SPEED_BOOST_AMOUNT` y `PLAYER_MAX_LIVES`.
@@ -221,53 +285,3 @@ Los obstáculos ahora son meteoritos. En `config.py` hay una lista con varias im
 ### Reto 16 — Iconos de los power-ups
 
 Los power-ups ahora se ven con un icono: un rayo amarillo para la velocidad, una pastilla verde para la vida y un escudo azul para el escudo. Las imágenes también están puestas en `config.py`.
-
-### Reto 17 — Fondo del juego
-
-He cambiado el fondo negro por una imagen del espacio. La imagen es pequeña, así que la repito por toda la pantalla, como si fueran baldosas. Esto está en `background.py`.
-
-### Reto 18 — Disparar y destruir meteoritos
-
-El jugador 1 dispara con Espacio y el jugador 2 con Shift izquierdo. Si un disparo toca un meteorito, el meteorito desaparece y te dan 5 puntos más.
-
-Los disparos están en `bullet.py`. Para que no salgan todos seguidos, entre un disparo y otro tienen que pasar 150 milisegundos.
-
-### Reto 19 — Sonidos
-
-He puesto sonido cuando disparas, cuando destruyes algo y cuando te quitan una vida. Los sonidos son del mismo paquete de Kenney y se cargan en `sounds.py`. Si el ordenador no tiene altavoces, el juego funciona igual.
-
-### Reto 20 — Meteoritos que giran y choques precisos
-
-Los meteoritos ahora giran mientras caen. Cada uno gira hacia un lado y a una velocidad distinta.
-
-Antes, el choque se miraba con el rectángulo de cada imagen, así que a veces te daban sin tocarte. Ahora solo cuenta si se tocan las partes que se ven de verdad. Para eso uso las máscaras de Pygame, en `collision.py`.
-
-### Reto 21 — Meteoritos que se parten
-
-Si le disparas a un meteorito grande, se parte en dos trozos más pequeños que salen uno hacia cada lado. Si el meteorito ya es pequeño, se destruye y ya está.
-
-### Reto 22 — Naves enemigas que disparan
-
-Cada cierto tiempo sale una nave enemiga. Baja un poco, se mueve de un lado a otro y te dispara. Si te da un disparo o chocas con la nave, pierdes una vida. Cada nave aguanta 2 disparos y, si la destruyes, te dan 15 puntos. Las naves enemigas están en `enemy.py`.
-
-### Reto 23 — Fondo en movimiento
-
-El fondo ahora baja poco a poco y parece que la nave va avanzando. Cuando el juego está en pausa o has perdido, el fondo se para.
-
-### Reto 24 — 4 niveles
-
-He hecho 4 niveles. Cada uno tiene un fondo distinto y es más difícil que el anterior: salen más meteoritos, caen más rápido y las naves enemigas salen antes y disparan más. Los ajustes de cada nivel están en una lista en `config.py`, así que es fácil cambiarlos.
-
-### Reto 25 — Pasar el nivel aguantando 1:30
-
-Si aguantas 1 minuto y 30 segundos sin perder todas las vidas, pasas el nivel y sale "LEVEL COMPLETE!". Arriba se ve el tiempo que te falta. Al terminar también te pide el nombre para guardar la puntuación.
-
-### Reto 26 — Menú para elegir nivel
-
-Después de elegir cuántos jugadores sois, sale un menú con los 4 niveles y eliges uno con las teclas 1 a 4.
-
-### Reto 27 — Desbloquear niveles
-
-Al principio solo puedes jugar el nivel 1. Cuando pasas un nivel, se desbloquea el siguiente. En el menú, los niveles bloqueados salen en gris y no se pueden elegir.
-
-El nivel desbloqueado se guarda en el archivo `progress.txt`, así no se pierde al cerrar el juego. Si lo borras, vuelves a empezar desde el nivel 1.
