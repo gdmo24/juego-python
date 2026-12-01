@@ -53,10 +53,13 @@ LEVELS = [
      "meteor_speed": (3, 8), "enemy_spawn_delay": 5000, "enemy_shoot_delay": 1200},
 ]
 
+LEVEL_DURATION = 90000  # Reto 25: milisegundos que hay que aguantar para terminar un nivel (1 min 30 s)
+
 # Sonidos (Reto 19)
 SHOOT_SOUND = "sfx_laser1.ogg"  # Al disparar
 EXPLOSION_SOUND = "sfx_twoTone.ogg"  # Al destruir un meteorito
 DAMAGE_SOUND = "sfx_shieldDown.ogg"  # Cuando un jugador pierde una vida
+LEVEL_COMPLETE_SOUND = "sfx_shieldUp.ogg"  # Reto 25: al terminar un nivel
 SOUND_VOLUME = 0.4  # Volumen de los efectos, de 0.0 a 1.0
 
 # Power-ups

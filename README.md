@@ -366,3 +366,14 @@ El juego tiene **4 niveles**. Cada uno tiene su propio fondo y es más difícil 
   - El nombre del nivel se muestra arriba a la derecha.
 - `Obstacle` recibe `speed_range` (velocidad mínima y máxima del nivel) y se lo pasa a sus trozos (Reto 21).
 - `Enemy` recibe `shoot_delay`, el tiempo entre disparos del nivel.
+
+### Reto 25 — Terminar un nivel aguantando 1:30
+
+Si los jugadores aguantan **1 minuto y 30 segundos** sin quedarse sin vidas, el nivel se termina: la partida se para, suena un sonido, aparece **LEVEL COMPLETE!** en verde y se pide el nombre para guardar la puntuación, igual que en el Game Over.
+
+- Nuevas constantes en `config.py`: `LEVEL_DURATION` (90000 ms) y `LEVEL_COMPLETE_SOUND` (`sfx_shieldUp.ogg`).
+- En `main.py`:
+  - Nueva variable `level_complete`, que distingue si la partida ha terminado por superar el nivel o por perder.
+  - Se usa el reloj de partida `game_time`, que no avanza en pausa. Cuando llega a `LEVEL_DURATION` y queda algún jugador vivo, se ponen `game_over` y `level_complete` a `True`. Así se reutiliza todo lo del Game Over: se para el juego, se pide el nombre y se reinicia con R.
+  - El marcador muestra el tiempo que falta en formato minutos:segundos (`seconds_left // 60` son los minutos y `seconds_left % 60` los segundos; `:02d` escribe siempre dos cifras, por ejemplo `1:05`).
+  - Al superar un nivel, la siguiente partida se juega en el nivel siguiente.

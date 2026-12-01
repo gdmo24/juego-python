@@ -43,6 +43,7 @@ score = 0  # Inicializa la puntuación
 best_scores = top_scores()  # Mejores puntuaciones leídas de scores.txt al empezar el juego
 high_score = best_scores[0][1] if best_scores else 0  # Mejor puntuación guardada (se mantiene entre reinicios)
 game_over = False  # Inicializa el estado de game over
+level_complete = False  # Reto 25: True si la partida ha terminado porque se ha superado el nivel
 paused = False  # Inicializa el estado de pausa
 entering_name = False  # True mientras el jugador escribe su nombre tras un game over
 player_name = ""  # Nombre que se está escribiendo
@@ -110,6 +111,7 @@ while running:
             player.reset_speed()
             survival_time = 0
             game_over = False
+            level_complete = False
             selecting_players = True  # Los temporizadores se reinician al elegir el nuevo número de jugadores
 
     if not selecting_players and not game_over and not paused:
@@ -245,6 +247,16 @@ while running:
             entering_name = True  # Pide el nombre del jugador antes de permitir reiniciar
             player_name = ""
 
+        # Reto 25: si los jugadores aguantan LEVEL_DURATION, el nivel se termina
+        elif game_time >= LEVEL_DURATION:
+            game_over = True  # Para la partida igual que un game over
+            level_complete = True
+            entering_name = True  # También se guarda la puntuación
+            player_name = ""
+            play_sound(LEVEL_COMPLETE_SOUND)
+            # La próxima partida será en el nivel siguiente (si no era el último)
+            current_level = min(current_level + 1, len(LEVELS) - 1)
+
         # Elimina los obstáculos que han salido de la pantalla
         visible_obstacles = []
         for obstacle in obstacles:
@@ -309,7 +321,9 @@ while running:
     screen.blit(score_text, (10, 10))
 
     # Muestra el tiempo de supervivencia
-    time_text = font.render(f"Time: {survival_time}s", True, (255, 255, 255))
+    # Reto 25: también muestra cuánto falta para terminar el nivel, en minutos y segundos
+    seconds_left = max(0, (LEVEL_DURATION - game_time) // 1000)
+    time_text = font.render(f"Time: {survival_time}s   Left: {seconds_left // 60}:{seconds_left % 60:02d}", True, (255, 255, 255))
     screen.blit(time_text, (10, 40))
 
     # Reto 24: muestra el nivel arriba a la derecha
@@ -338,7 +352,10 @@ while running:
 
     # Muestra el mensaje de game over si la partida ha terminado
     if game_over:
-        game_over_text = font.render("Game Over", True, (255, 0, 0))
+        if level_complete:
+            game_over_text = font.render("LEVEL COMPLETE!", True, (0, 230, 120))  # Reto 25
+        else:
+            game_over_text = font.render("Game Over", True, (255, 0, 0))
         screen.blit(game_over_text, (WIDTH // 2 - game_over_text.get_width() // 2, HEIGHT // 2 - game_over_text.get_height() // 2))
         if entering_name:
             # Cuadro para escribir el nombre con un cursor parpadeante
