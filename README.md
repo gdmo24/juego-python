@@ -249,3 +249,13 @@ Los power-ups muestran un icono de su efecto en lugar de un círculo con una let
 
 - Nuevas constantes en `config.py`: `SPEED_POWERUP_IMAGE`, `LIFE_POWERUP_IMAGE` y `SHIELD_POWERUP_IMAGE`.
 - `PowerUp` tiene el diccionario `IMAGES`, que asocia cada tipo con su imagen, y `draw()` dibuja el icono con `surface.blit()`.
+
+### Reto 17 — Fondo del juego
+
+El fondo negro se sustituye por una imagen del espacio.
+
+- Nueva constante `BACKGROUND_IMAGE` en `config.py` (`darkPurple.png`, del paquete de Kenney).
+- Nueva clase `Background` en `background.py`:
+  - Carga la imagen con `load_image()` (Reto 14). La imagen es pequeña (256×256), así que se repite en mosaico.
+  - `draw()` recorre la ventana con dos bucles `for` (columnas y filas) y dibuja la imagen en cada hueco con `blit()` hasta cubrirla entera.
+- En `main.py`, `screen.fill(BACKGROUND_COLOR)` se cambia por `background.draw(screen)`, así el fondo se ve en todas las pantallas.

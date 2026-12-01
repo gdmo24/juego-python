@@ -3,6 +3,7 @@ WIDTH = 800
 HEIGHT = 600
 FPS = 60
 BACKGROUND_COLOR = (0, 0, 0)  # Fondo negro
+BACKGROUND_IMAGE = "darkPurple.png"  # Reto 17: imagen que se repite como fondo del juego
 PLAYER_COLOR = (60, 140, 255)  # Jugador azul
 PLAYER_COLOR2 = (255, 140, 60)  # Jugador naranja
 PLAYER_SPEED = 6  # Velocidad de movimiento del jugador

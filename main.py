@@ -4,12 +4,14 @@ from player import Player
 from obstacle import Obstacle
 from powerup import PowerUp
 from scores import top_scores, save_score
+from background import Background
 
 # Inicializa Pygame
 pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Moving Player Game")
 clock = pygame.time.Clock()
+background = Background()  # Reto 17: fondo con imagen
 
 # Crea el objeto del jugador
 player = Player(375, 530)
@@ -167,7 +169,7 @@ while running:
         if num_players == 2 and player2.is_alive():
             player2.moveWASD()  # Actualiza la posición del segundo jugador
 
-    screen.fill(BACKGROUND_COLOR)  # Rellena el fondo con BACKGROUND_COLOR
+    background.draw(screen)  # Reto 17: dibuja la imagen de fondo
 
     # Pantalla de selección del número de jugadores
     if selecting_players:
