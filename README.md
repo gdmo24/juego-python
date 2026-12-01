@@ -33,6 +33,7 @@ py .\main.py
 - 1 o 2: al empezar, eliges cuántos jugadores sois.
 - 1 a 4: en el menú, eliges el nivel.
 - R: cuando termina la partida, vuelves al principio.
+- M: quita o pone la música.
 
 ## Archivos
 
@@ -47,6 +48,7 @@ py .\main.py
 - `powerup.py`: los objetos especiales.
 - `collision.py`: los choques.
 - `sounds.py`: los sonidos.
+- `music.py`: la música de fondo.
 - `scores.py`: guarda las puntuaciones en `scores.txt`.
 - `progress.py`: guarda los niveles desbloqueados en `progress.txt`.
 
@@ -70,6 +72,7 @@ py .\main.py
 * Suena algo cuando disparas, cuando destruyes algo y cuando te quitan una vida.
 * Los sonidos son del paquete de Kenney que está en `assets`.
 * Se cargan en `sounds.py`. Si el ordenador no tiene altavoces, el juego funciona igual.
+* Aparte, hay música de fondo que se para en la pausa y al perder. Con la M la quitas o la pones. Está en `music.py`.
 
 ### 4. Meteoritos que giran y colisiones precisas
 

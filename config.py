@@ -56,6 +56,11 @@ LEVELS = [
 PROGRESS_FILE = "progress.txt"  # Challenge 27: file where the highest unlocked level is saved
 LEVEL_DURATION = 90000  # Challenge 25: milliseconds you must survive to finish a level (1 min 30 s)
 
+# Background music
+MUSIC_FILE = "space_loop.wav"  # Looping song (in assets/Music)
+MUSIC_VOLUME = 0.5  # Music volume, from 0.0 to 1.0
+MUSIC_FADE_TIME = 1000  # Milliseconds the music takes to fade in or out
+
 # Sounds (Challenge 19)
 SHOOT_SOUND = "sfx_laser1.ogg"  # When shooting
 EXPLOSION_SOUND = "sfx_twoTone.ogg"  # When destroying a meteor

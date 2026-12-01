@@ -9,12 +9,17 @@ from sounds import play_sound
 from collision import precise_collision
 from enemy import Enemy
 from progress import load_unlocked_level, save_unlocked_level
+from music import Music
 
 # Initialize Pygame
 pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Moving Player Game")
 clock = pygame.time.Clock()
+
+# Background music: it already starts on the player selection screen
+music = Music()
+music.play()
 current_level = 0  # Challenge 24: position in LEVELS of the level being played (0 = level 1)
 level = LEVELS[current_level]  # Settings of the current level
 background = Background(level["background"])  # Challenge 17: image background (Challenge 24: the level's one)
@@ -65,6 +70,9 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        # M mutes or unmutes the music at any time (except while typing the name, where M is a letter)
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_m and not entering_name:
+            music.toggle_mute()
         # Number of players selection screen: only keys 1 and 2 are accepted
         elif selecting_players:
             if event.type == pygame.KEYDOWN and event.unicode in ("1", "2"):
@@ -100,6 +108,10 @@ while running:
         # Toggle pause with ESC (only while the game is running)
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE and not game_over:
             paused = not paused
+            if paused:
+                music.pause()
+            else:
+                music.resume()
         # Change player 1 speed with + and - (KEYDOWN fires once per key press)
         elif event.type == pygame.KEYDOWN and not game_over and not paused:
             if event.key in (pygame.K_PLUS, pygame.K_KP_PLUS) or event.unicode == "+":
@@ -122,6 +134,7 @@ while running:
             survival_time = 0
             game_over = False
             level_complete = False
+            music.play()  # The song starts again from the beginning
             selecting_players = True  # Go back to the players screen; the timers are reset when the level is chosen
 
     if not selecting_players and not selecting_level and not game_over and not paused:
@@ -254,12 +267,14 @@ while running:
         # The game ends when all active players run out of lives
         if not any(p.is_alive() for p in active_players):
             game_over = True
+            music.stop()  # The music fades out when you lose
             entering_name = True  # Ask for the player's name before allowing a restart
             player_name = ""
 
         # Challenge 25: if the players survive LEVEL_DURATION, the level is finished
         elif game_time >= LEVEL_DURATION:
             game_over = True  # Stop the game just like a game over
+            music.stop()  # The music fades out at the end of the level
             level_complete = True
             entering_name = True  # The score is saved too
             player_name = ""
