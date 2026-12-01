@@ -276,3 +276,20 @@ Los jugadores pueden disparar láseres. Si un láser toca un meteorito, el meteo
   - La lista `bullets` guarda los disparos en pantalla (se vacía al reiniciar).
   - Cada fotograma se mira con `pygame.key.get_pressed()` si la tecla de disparo está pulsada.
   - Cada disparo se mueve y se comprueba con `colliderect()` si toca algún meteorito. Si lo toca, se quitan los dos y se suman `METEOR_POINTS`; si sale de la pantalla, se borra.
+
+### Reto 19 — Sonidos
+
+El juego tiene efectos de sonido, sacados del paquete de Kenney (`assets/Bonus/`).
+
+| Momento                      | Sonido               |
+|------------------------------|----------------------|
+| Disparar                     | `sfx_laser1.ogg`     |
+| Destruir un meteorito        | `sfx_twoTone.ogg`    |
+| Recibir daño (perder vida)   | `sfx_shieldDown.ogg` |
+
+- Nuevas constantes en `config.py`: `SHOOT_SOUND`, `EXPLOSION_SOUND`, `DAMAGE_SOUND` y `SOUND_VOLUME` (0.4).
+- Nuevo módulo `sounds.py` con la función `play_sound(filename)`:
+  - Busca el archivo con `find_image()` de `assets.py`, que sirve para cualquier archivo de `assets/`, no solo imágenes.
+  - Lo carga con `pygame.mixer.Sound()`, le pone el volumen y lo guarda en una caché para no leerlo del disco cada vez.
+  - Si el ordenador no tiene audio (`pygame.mixer.get_init()` devuelve `None`), no hace nada y el juego sigue funcionando.
+- En `main.py` se llama a `play_sound()` al crear un disparo, al destruir un meteorito y cuando `take_hit()` devuelve `True`. Así el sonido de daño no suena mientras el jugador es invulnerable o tiene el escudo.

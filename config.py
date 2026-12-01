@@ -21,6 +21,12 @@ BULLET_SPEED = -10  # Píxeles por fotograma (negativo = hacia arriba)
 SHOOT_COOLDOWN = 300  # Milisegundos mínimos entre dos disparos del mismo jugador
 METEOR_POINTS = 5  # Puntos extra por destruir un meteorito
 
+# Sonidos (Reto 19)
+SHOOT_SOUND = "sfx_laser1.ogg"  # Al disparar
+EXPLOSION_SOUND = "sfx_twoTone.ogg"  # Al destruir un meteorito
+DAMAGE_SOUND = "sfx_shieldDown.ogg"  # Cuando un jugador pierde una vida
+SOUND_VOLUME = 0.4  # Volumen de los efectos, de 0.0 a 1.0
+
 # Power-ups
 POWERUP_SPAWN_DELAY = 8000  # Milisegundos de partida entre power-ups
 POWERUP_SIZE = 30  # Diámetro del power-up en píxeles

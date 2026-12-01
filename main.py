@@ -5,6 +5,7 @@ from obstacle import Obstacle
 from powerup import PowerUp
 from scores import top_scores, save_score
 from background import Background
+from sounds import play_sound
 
 # Inicializa Pygame
 pygame.init()
@@ -146,7 +147,8 @@ while running:
             # Un golpe cuesta una vida; el tiempo de invulnerabilidad evita perder varias vidas a la vez
             for alive_player in alive_players:
                 if alive_player.rect.colliderect(obstacle.rect):
-                    alive_player.take_hit(game_time)
+                    if alive_player.take_hit(game_time):
+                        play_sound(DAMAGE_SOUND)  # Reto 19: sonido de daño (solo si de verdad pierde una vida)
 
         # Reto 18: cada jugador vivo dispara mientras mantiene pulsada su tecla de disparo
         keys = pygame.key.get_pressed()
@@ -158,6 +160,7 @@ while running:
                 new_bullet = shooter.shoot(game_time)
                 if new_bullet:
                     bullets.append(new_bullet)
+                    play_sound(SHOOT_SOUND)  # Reto 19: sonido de disparo
 
         # Reto 18: mueve los disparos y destruye el meteorito que toquen (puntos extra)
         remaining_bullets = []
@@ -170,6 +173,7 @@ while running:
                     break
             if hit_obstacle:
                 obstacles.remove(hit_obstacle)  # El meteorito destruido desaparece
+                play_sound(EXPLOSION_SOUND)  # Reto 19: sonido de explosión
                 score += METEOR_POINTS
                 high_score = max(high_score, score)
             elif not bullet.is_off_screen():
