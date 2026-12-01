@@ -4,8 +4,7 @@ Es un juego de naves hecho con Python y Pygame. Llevas una nave en la parte de a
 
 ## Gameplay
 
-<!-- Sustituye esta línea por el vídeo: en GitHub, edita el README y arrastra aquí el archivo .mp4 -->
-VIDEO_AQUI
+[Ver el vídeo del gameplay](videos/gameplay.mp4)
 
 ## Cómo ejecutarlo
 
