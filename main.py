@@ -109,6 +109,7 @@ while running:
 
     if not selecting_players and not game_over and not paused:
         game_time += dt  # Avanza el reloj de partida solo mientras se juega
+        background.update()  # Reto 23: el fondo se mueve (y se para en pausa y en game over)
 
         # Temporizador de supervivencia: solo se actualiza mientras se juega, así se congela en pausa y en game over
         survival_time = game_time // 1000

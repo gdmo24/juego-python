@@ -335,3 +335,14 @@ Cada 7 segundos aparece una nave enemiga (como mucho 3 a la vez). Baja hasta una
   - Nuevas listas `enemies` y `enemy_bullets`, y el temporizador `last_enemy_spawn_time`. Todo se vacía al reiniciar.
   - Los disparos del jugador comprueban primero los meteoritos y, si no tocan ninguno, las naves enemigas.
   - Todos los choques usan `precise_collision()` (Reto 20) y el daño suena con `DAMAGE_SOUND` (Reto 19).
+
+### Reto 23 — Fondo en movimiento
+
+El fondo del Reto 17 baja poco a poco mientras se juega, y da la sensación de que la nave avanza por el espacio. Se para en la pausa y en el Game Over.
+
+- Nueva constante `BACKGROUND_SCROLL_SPEED` en `config.py` (1 píxel por fotograma).
+- Cambios en `Background`:
+  - Nuevo atributo `offset`: cuántos píxeles ha bajado el fondo.
+  - Nuevo método `update()`: suma `BACKGROUND_SCROLL_SPEED` a `offset` y usa `% tile_height` para volver a 0 al llegar al alto de una baldosa. Como la imagen se repite, ese salto no se nota y el movimiento parece infinito.
+  - `draw()` empieza a dibujar las filas en `offset - tile_height`, una baldosa por encima de la ventana, para que arriba nunca quede un hueco vacío.
+- En `main.py` se llama a `background.update()` dentro del bloque que solo se ejecuta mientras se juega.
