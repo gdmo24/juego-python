@@ -230,7 +230,7 @@ He cambiado el fondo negro por una imagen del espacio. La imagen es pequeña, as
 
 El jugador 1 dispara con Espacio y el jugador 2 con Shift izquierdo. Si un disparo toca un meteorito, el meteorito desaparece y te dan 5 puntos más.
 
-Los disparos están en `bullet.py`. Para que no salgan todos seguidos, entre un disparo y otro tienen que pasar 300 milisegundos.
+Los disparos están en `bullet.py`. Para que no salgan todos seguidos, entre un disparo y otro tienen que pasar 150 milisegundos.
 
 ### Reto 19 — Sonidos
 

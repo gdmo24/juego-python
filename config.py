@@ -19,7 +19,7 @@ PLAYER_MAX_LIVES = 5  # Las vidas nunca superan este valor con los power-ups
 # Disparos del jugador (Reto 18)
 BULLET_IMAGE = "laserBlue01.png"  # Imagen del láser del jugador
 BULLET_SPEED = -10  # Píxeles por fotograma (negativo = hacia arriba)
-SHOOT_COOLDOWN = 300  # Milisegundos mínimos entre dos disparos del mismo jugador
+SHOOT_COOLDOWN = 150  # Milisegundos mínimos entre dos disparos del mismo jugador
 METEOR_POINTS = 5  # Puntos extra por destruir un meteorito
 
 # Naves enemigas (Reto 22)
