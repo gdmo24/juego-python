@@ -6,6 +6,7 @@ from powerup import PowerUp
 from scores import top_scores, save_score
 from background import Background
 from sounds import play_sound
+from collision import precise_collision
 
 # Inicializa Pygame
 pygame.init()
@@ -146,7 +147,7 @@ while running:
             obstacle.move()
             # Un golpe cuesta una vida; el tiempo de invulnerabilidad evita perder varias vidas a la vez
             for alive_player in alive_players:
-                if alive_player.rect.colliderect(obstacle.rect):
+                if precise_collision(alive_player, obstacle):  # Reto 20: colisión precisa
                     if alive_player.take_hit(game_time):
                         play_sound(DAMAGE_SOUND)  # Reto 19: sonido de daño (solo si de verdad pierde una vida)
 
@@ -168,7 +169,7 @@ while running:
             bullet.move()
             hit_obstacle = None
             for obstacle in obstacles:
-                if bullet.rect.colliderect(obstacle.rect):
+                if precise_collision(bullet, obstacle):  # Reto 20: colisión precisa
                     hit_obstacle = obstacle
                     break
             if hit_obstacle:

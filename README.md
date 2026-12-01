@@ -293,3 +293,18 @@ El juego tiene efectos de sonido, sacados del paquete de Kenney (`assets/Bonus/`
   - Lo carga con `pygame.mixer.Sound()`, le pone el volumen y lo guarda en una caché para no leerlo del disco cada vez.
   - Si el ordenador no tiene audio (`pygame.mixer.get_init()` devuelve `None`), no hace nada y el juego sigue funcionando.
 - En `main.py` se llama a `play_sound()` al crear un disparo, al destruir un meteorito y cuando `take_hit()` devuelve `True`. Así el sonido de daño no suena mientras el jugador es invulnerable o tiene el escudo.
+
+### Reto 20 — Meteoritos que giran y colisiones precisas
+
+Los meteoritos giran mientras caen y los choques se calculan con los píxeles visibles de cada imagen, no con su rectángulo. Así, si solo se tocan las esquinas transparentes de dos imágenes, no cuenta como golpe.
+
+- Nueva constante `METEOR_MAX_ROTATION_SPEED` en `config.py` (3 grados por fotograma como máximo).
+- Cambios en `Obstacle`:
+  - Guarda la imagen sin girar en `original_image` y cada meteorito tiene un ángulo inicial (`angle`) y una velocidad de giro (`rotation_speed`) al azar, que puede ser negativa para girar al revés.
+  - Nuevo método `rotate()`: crea la imagen girada con `pygame.transform.rotate()`. La imagen girada es más grande, así que el `rect` se recoloca con `center=` para que el meteorito no "baile". También crea su máscara con `pygame.mask.from_surface()`.
+  - `move()` baja el centro (`center_y`), suma el giro al ángulo y llama a `rotate()`.
+- `Player` y `Bullet` también guardan su máscara (`mask`).
+- Nuevo módulo `collision.py` con `precise_collision(first, second)`:
+  1. Primero mira si se tocan los rectángulos con `colliderect()`, que es muy rápido. Si no se tocan, devuelve `False`.
+  2. Si se tocan, calcula la distancia entre las dos esquinas (`offset`) y usa `mask.overlap()` para ver si algún píxel visible coincide.
+- En `main.py` los choques jugador-meteorito y disparo-meteorito usan `precise_collision()` en lugar de `colliderect()`.

@@ -10,6 +10,7 @@ class Bullet:
     def __init__(self, x, y, speed, image_name=BULLET_IMAGE):
         self.image = load_image(image_name)
         self.rect = self.image.get_rect(center=(x, y))  # El disparo sale centrado en el punto indicado
+        self.mask = pygame.mask.from_surface(self.image)  # Reto 20: píxeles del láser, para las colisiones precisas
         self.speed = speed
 
     def move(self):

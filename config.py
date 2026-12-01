@@ -64,6 +64,8 @@ METEOR_IMAGES = ["meteorBrown_big1.png", "meteorBrown_big2.png",
                  "meteorBrown_small1.png", "meteorBrown_small2.png"]
 
 
+METEOR_MAX_ROTATION_SPEED = 3  # Reto 20: grados por fotograma que gira, como mucho, un meteorito
+
 #Powerup Sprites
 
 SPEED_POWERUP_IMAGE = "powerupYellow_bolt.png"

@@ -13,6 +13,7 @@ class Player:
         """Inicializa el jugador con una posición, un tamaño y la imagen de la nave"""
         self.image = load_image(image_name, width=PLAYER_WIDTH)
         self.rect = self.image.get_rect(topleft=(x, y))
+        self.mask = pygame.mask.from_surface(self.image)  # Reto 20: píxeles de la nave, para las colisiones precisas
         self.start_position = (x, y)  # Guarda el punto de aparición para los reinicios
         self.color = color
         self.speed = speed
