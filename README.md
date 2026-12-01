@@ -1,77 +1,54 @@
 # SpaceInvaders_PyGame
 
-Juego arcade 2D de naves desarrollado en Python con [Pygame](https://www.pygame.org/). Hay que esquivar y destruir meteoritos y naves enemigas y aguantar 1 minuto y 30 segundos para superar cada uno de los 4 niveles.
+Es un juego de naves hecho con Python y Pygame. Llevas una nave en la parte de abajo y tienes que esquivar o destruir los meteoritos y las naves enemigas que van saliendo. Si aguantas 1 minuto y 30 segundos, pasas el nivel. Hay 4 niveles.
 
 ## Gameplay
 
 <!-- Sustituye esta línea por el vídeo: en GitHub, edita el README y arrastra aquí el archivo .mp4 -->
 VIDEO_AQUI
 
-## Características
+## Cómo ejecutarlo
 
-- Ventana de 800×600 a 60 FPS, con **fondo del espacio en movimiento**.
-- **Menú inicial**: se elige **1 o 2 jugadores** y después el **nivel**.
-- **4 niveles** con fondo y dificultad propios. Cada nivel se supera **aguantando 1:30** y desbloquea el siguiente; el progreso se guarda en `progress.txt`.
-- Hasta **dos jugadores** en el mismo teclado, con naves dibujadas con sprites:
-  - Jugador 1 (rojo): se mueve con las **flechas** y dispara con **ESPACIO**.
-  - Jugador 2 (verde): se mueve con **W A S D** (más lento) y dispara con **SHIFT izquierdo**.
-- **Meteoritos** que caen girando, con tamaño, imagen y velocidad aleatorios. Los grandes **se parten en dos** al dispararles.
-- **Naves enemigas** que patrullan de lado a lado y **disparan** láseres.
-- **Colisiones precisas** píxel a píxel con máscaras.
-- **Sonidos** de disparo, explosión, daño y nivel superado.
-- **Puntuación**: +1 por meteorito esquivado, +5 por meteorito destruido y +15 por nave enemiga destruida.
-- **Pausa** con la tecla ESC.
-- **Tiempo de supervivencia** y tiempo que falta para terminar el nivel.
-- **Dificultad progresiva**: cada 10 puntos los meteoritos aparecen 50 ms antes (mínimo 150 ms).
-- **Velocidad ajustable** del jugador 1 con + y − (entre 2 y 12).
-- **Sistema de vidas**: 3 vidas por jugador y 2 s de invulnerabilidad (parpadeo) tras cada impacto.
-- **Power-ups** cada 8 s: velocidad temporal, vida extra o escudo.
-- **Ranking guardado en `scores.txt`**: al terminar se pide el nombre y la pantalla inicial muestra el TOP 5.
-- **Reinicio** con la tecla R al terminar la partida.
-- Configuración centralizada en `config.py`.
+Con `pip install pygame` me daba error, así que lo instalé con:
 
-## Estructura
-
-| Archivo         | Descripción                                                        |
-|-----------------|--------------------------------------------------------------------|
-| `main.py`       | Inicialización, menús, bucle principal, colisiones y marcador.     |
-| `config.py`     | Constantes del juego y ajustes de cada nivel.                      |
-| `assets.py`     | Búsqueda y carga de imágenes de la carpeta `assets/`.              |
-| `background.py` | Clase `Background`: fondo en mosaico que se desplaza.              |
-| `player.py`     | Clase `Player`: movimiento, disparo, vidas y efectos.              |
-| `bullet.py`     | Clase `Bullet`: disparos del jugador y de los enemigos.            |
-| `obstacle.py`   | Clase `Obstacle`: meteoritos que giran y se parten.                |
-| `enemy.py`      | Clase `Enemy`: naves enemigas que patrullan y disparan.            |
-| `powerup.py`    | Clase `PowerUp`: objetos especiales y sus efectos.                 |
-| `collision.py`  | Colisiones precisas píxel a píxel con máscaras.                    |
-| `sounds.py`     | Carga y reproducción de los efectos de sonido.                     |
-| `scores.py`     | Lectura y guardado de récords en `scores.txt`.                     |
-| `progress.py`   | Lectura y guardado de los niveles desbloqueados en `progress.txt`. |
-
-## Requisitos e instalación
-
-- Python 3.8+
-- Pygame (en Windows, si `pip install pygame` da error, se usa **pygame-ce**)
-
-```powershell
+```
 py -m pip install pygame-ce
+```
+
+Para jugar entro en la carpeta del juego y escribo:
+
+```
 py .\main.py
 ```
 
 ## Controles
 
-| Acción                       | Jugador 1        | Jugador 2      |
-|------------------------------|------------------|----------------|
-| Mover arriba/abajo           | ↑ / ↓            | W / S          |
-| Mover izquierda/derecha      | ← / →            | A / D          |
-| Disparar                     | ESPACIO          | SHIFT izquierdo |
-| Pausar / continuar           | ESC              | ESC            |
-| Velocidad + / −              | + / −            | —              |
-| Elegir jugadores (inicio)    | 1 / 2            | —              |
-| Elegir nivel (menú)          | 1 a 4            | —              |
-| Escribir nombre (fin)        | Teclado + ENTER  | —              |
-| Reiniciar (al terminar)      | R                | R              |
-| Salir                        | Cerrar ventana   |                |
+- Flechas: mueven al jugador 1.
+- Espacio: dispara el jugador 1.
+- W A S D: mueven al jugador 2.
+- Shift izquierdo: dispara el jugador 2.
+- Tecla +: el jugador 1 va más rápido.
+- Tecla -: el jugador 1 va más lento.
+- ESC: pausa el juego. Si la vuelves a pulsar, sigue.
+- 1 o 2: al empezar, eliges cuántos jugadores sois.
+- 1 a 4: en el menú, eliges el nivel.
+- R: cuando termina la partida, vuelves al principio.
+
+## Archivos
+
+- `main.py`: el juego en sí, los menús y lo que pasa en cada momento.
+- `config.py`: todos los números del juego (velocidades, tiempos, imágenes, niveles...).
+- `assets.py`: busca y carga las imágenes de la carpeta `assets`.
+- `background.py`: el fondo.
+- `player.py`: la nave del jugador.
+- `bullet.py`: los disparos.
+- `obstacle.py`: los meteoritos.
+- `enemy.py`: las naves enemigas.
+- `powerup.py`: los objetos especiales.
+- `collision.py`: los choques.
+- `sounds.py`: los sonidos.
+- `scores.py`: guarda las puntuaciones en `scores.txt`.
+- `progress.py`: guarda los niveles desbloqueados en `progress.txt`.
 
 ## Retos
 
@@ -231,187 +208,66 @@ Los récords se guardan en el archivo `scores.txt`. Al terminar cada partida se 
 - El **High Score** del Reto 9 se inicializa ahora con la mejor puntuación del fichero, de modo que se conserva también entre ejecuciones.
 - `scores.txt` se añade a `.gitignore`, ya que son datos locales de cada equipo.
 
-### Reto 14 — Sprite del jugador
+### Reto 14 — Imagen de la nave
 
-Las naves de los jugadores dejan de ser cuadrados de color y se dibujan con imágenes del paquete **Space Shooter Remastered de Kenney** (licencia CC0, ver `assets/license.txt`), guardado en la carpeta `assets/`.
+La nave del jugador ya no es un cuadrado, ahora es una imagen. Las imágenes son de un paquete gratuito de Kenney que está en la carpeta `assets`.
 
-- Nuevo módulo `assets.py`:
-  - `find_image(filename)` busca el archivo por su nombre en `assets/` y todas sus subcarpetas con `os.walk()`, así en `config.py` basta con poner el nombre.
-  - `load_image(filename, width)` carga la imagen con `convert_alpha()` (para mantener la transparencia) y, si se indica `width`, la escala a ese ancho sin deformarla.
-  - Las imágenes cargadas se guardan en una caché, de modo que cada archivo se lee del disco una sola vez.
-- Nuevas constantes en `config.py`: `PLAYER_IMAGE` (nave roja del jugador 1), `PLAYER_IMAGE2` (nave verde del jugador 2) y `PLAYER_WIDTH` (60 px).
-- `Player` recibe `image_name`, su `rect` toma el tamaño de la imagen y `draw()` usa `surface.blit()`. El parpadeo y el contorno del escudo funcionan igual.
+He hecho un archivo `assets.py` que busca la imagen dentro de `assets` y la carga al tamaño que le digo. En `config.py` pongo el nombre de la imagen de cada jugador: el jugador 1 es la nave roja y el jugador 2 la verde.
 
 ### Reto 15 — Meteoritos
 
-Los obstáculos pasan a ser meteoritos.
-
-- Nueva constante `METEOR_IMAGES` en `config.py` con 6 meteoritos marrones de distintos tamaños.
-- Cada `Obstacle` elige una imagen al azar con `random.choice()` y la carga con `load_image()` usando como ancho su tamaño aleatorio (Reto 2).
-- El `rect` toma el tamaño de la imagen y empieza justo encima de la pantalla con `bottomleft=(x, 0)`.
+Los obstáculos ahora son meteoritos. En `config.py` hay una lista con varias imágenes de meteoritos y cada obstáculo coge una al azar.
 
 ### Reto 16 — Iconos de los power-ups
 
-Los power-ups muestran un icono de su efecto en lugar de un círculo con una letra.
-
-| Objeto  | Imagen                   | Efecto                         |
-|---------|--------------------------|--------------------------------|
-| Speed   | `powerupYellow_bolt.png` | +4 de velocidad durante 5 s.   |
-| Life    | `pill_green.png`         | Recupera una vida (máximo 5).  |
-| Shield  | `powerupBlue_shield.png` | Escudo durante 5 s.            |
-
-- Nuevas constantes en `config.py`: `SPEED_POWERUP_IMAGE`, `LIFE_POWERUP_IMAGE` y `SHIELD_POWERUP_IMAGE`.
-- `PowerUp` tiene el diccionario `IMAGES`, que asocia cada tipo con su imagen, y `draw()` dibuja el icono con `surface.blit()`.
+Los power-ups ahora se ven con un icono: un rayo amarillo para la velocidad, una pastilla verde para la vida y un escudo azul para el escudo. Las imágenes también están puestas en `config.py`.
 
 ### Reto 17 — Fondo del juego
 
-El fondo negro se sustituye por una imagen del espacio.
-
-- Nueva constante `BACKGROUND_IMAGE` en `config.py` (`darkPurple.png`, del paquete de Kenney).
-- Nueva clase `Background` en `background.py`:
-  - Carga la imagen con `load_image()` (Reto 14). La imagen es pequeña (256×256), así que se repite en mosaico.
-  - `draw()` recorre la ventana con dos bucles `for` (columnas y filas) y dibuja la imagen en cada hueco con `blit()` hasta cubrirla entera.
-- En `main.py`, `screen.fill(BACKGROUND_COLOR)` se cambia por `background.draw(screen)`, así el fondo se ve en todas las pantallas.
+He cambiado el fondo negro por una imagen del espacio. La imagen es pequeña, así que la repito por toda la pantalla, como si fueran baldosas. Esto está en `background.py`.
 
 ### Reto 18 — Disparar y destruir meteoritos
 
-Los jugadores pueden disparar láseres. Si un láser toca un meteorito, el meteorito se destruye y se ganan **5 puntos extra**.
+El jugador 1 dispara con Espacio y el jugador 2 con Shift izquierdo. Si un disparo toca un meteorito, el meteorito desaparece y te dan 5 puntos más.
 
-| Jugador   | Tecla de disparo |
-|-----------|------------------|
-| Jugador 1 | ESPACIO          |
-| Jugador 2 | SHIFT izquierdo  |
-
-- Nuevas constantes en `config.py`: `BULLET_IMAGE` (`laserBlue01.png`), `BULLET_SPEED` (−10, negativo porque sube), `SHOOT_COOLDOWN` (300 ms entre disparos) y `METEOR_POINTS` (5).
-- Nueva clase `Bullet` en `bullet.py`: un disparo con imagen que se mueve en vertical con `move()` y sabe si ha salido de la pantalla con `is_off_screen()`. Sirve para disparos que suben o que bajan según el signo de `speed`.
-- Nuevo método `Player.shoot(now)`: crea un `Bullet` en la punta de la nave (`rect.centerx`, `rect.top`). Guarda en `last_shot_time` cuándo disparó y no deja volver a disparar hasta que pasen `SHOOT_COOLDOWN` ms; así, manteniendo la tecla pulsada, se dispara a ráfagas sin llenar la pantalla.
-- En `main.py`:
-  - La lista `bullets` guarda los disparos en pantalla (se vacía al reiniciar).
-  - Cada fotograma se mira con `pygame.key.get_pressed()` si la tecla de disparo está pulsada.
-  - Cada disparo se mueve y se comprueba con `colliderect()` si toca algún meteorito. Si lo toca, se quitan los dos y se suman `METEOR_POINTS`; si sale de la pantalla, se borra.
+Los disparos están en `bullet.py`. Para que no salgan todos seguidos, entre un disparo y otro tienen que pasar 300 milisegundos.
 
 ### Reto 19 — Sonidos
 
-El juego tiene efectos de sonido, sacados del paquete de Kenney (`assets/Bonus/`).
+He puesto sonido cuando disparas, cuando destruyes algo y cuando te quitan una vida. Los sonidos son del mismo paquete de Kenney y se cargan en `sounds.py`. Si el ordenador no tiene altavoces, el juego funciona igual.
 
-| Momento                      | Sonido               |
-|------------------------------|----------------------|
-| Disparar                     | `sfx_laser1.ogg`     |
-| Destruir un meteorito        | `sfx_twoTone.ogg`    |
-| Recibir daño (perder vida)   | `sfx_shieldDown.ogg` |
+### Reto 20 — Meteoritos que giran y choques precisos
 
-- Nuevas constantes en `config.py`: `SHOOT_SOUND`, `EXPLOSION_SOUND`, `DAMAGE_SOUND` y `SOUND_VOLUME` (0.4).
-- Nuevo módulo `sounds.py` con la función `play_sound(filename)`:
-  - Busca el archivo con `find_image()` de `assets.py`, que sirve para cualquier archivo de `assets/`, no solo imágenes.
-  - Lo carga con `pygame.mixer.Sound()`, le pone el volumen y lo guarda en una caché para no leerlo del disco cada vez.
-  - Si el ordenador no tiene audio (`pygame.mixer.get_init()` devuelve `None`), no hace nada y el juego sigue funcionando.
-- En `main.py` se llama a `play_sound()` al crear un disparo, al destruir un meteorito y cuando `take_hit()` devuelve `True`. Así el sonido de daño no suena mientras el jugador es invulnerable o tiene el escudo.
+Los meteoritos ahora giran mientras caen. Cada uno gira hacia un lado y a una velocidad distinta.
 
-### Reto 20 — Meteoritos que giran y colisiones precisas
-
-Los meteoritos giran mientras caen y los choques se calculan con los píxeles visibles de cada imagen, no con su rectángulo. Así, si solo se tocan las esquinas transparentes de dos imágenes, no cuenta como golpe.
-
-- Nueva constante `METEOR_MAX_ROTATION_SPEED` en `config.py` (3 grados por fotograma como máximo).
-- Cambios en `Obstacle`:
-  - Guarda la imagen sin girar en `original_image` y cada meteorito tiene un ángulo inicial (`angle`) y una velocidad de giro (`rotation_speed`) al azar, que puede ser negativa para girar al revés.
-  - Nuevo método `rotate()`: crea la imagen girada con `pygame.transform.rotate()`. La imagen girada es más grande, así que el `rect` se recoloca con `center=` para que el meteorito no "baile". También crea su máscara con `pygame.mask.from_surface()`.
-  - `move()` baja el centro (`center_y`), suma el giro al ángulo y llama a `rotate()`.
-- `Player` y `Bullet` también guardan su máscara (`mask`).
-- Nuevo módulo `collision.py` con `precise_collision(first, second)`:
-  1. Primero mira si se tocan los rectángulos con `colliderect()`, que es muy rápido. Si no se tocan, devuelve `False`.
-  2. Si se tocan, calcula la distancia entre las dos esquinas (`offset`) y usa `mask.overlap()` para ver si algún píxel visible coincide.
-- En `main.py` los choques jugador-meteorito y disparo-meteorito usan `precise_collision()` en lugar de `colliderect()`.
+Antes, el choque se miraba con el rectángulo de cada imagen, así que a veces te daban sin tocarte. Ahora solo cuenta si se tocan las partes que se ven de verdad. Para eso uso las máscaras de Pygame, en `collision.py`.
 
 ### Reto 21 — Meteoritos que se parten
 
-Al disparar a un meteorito grande, en lugar de desaparecer se parte en **dos trozos** más pequeños que salen hacia los lados. Los meteoritos pequeños se destruyen sin partirse. Cada meteorito o trozo destruido da los puntos del Reto 18.
-
-- Nuevas constantes en `config.py`: `METEOR_SPLIT_MIN_SIZE` (40 px: a partir de este tamaño se parte), `FRAGMENT_SIDE_SPEED` (2 px por fotograma hacia el lado) y `METEOR_FRAGMENT_IMAGES` (imágenes de meteoritos pequeños para los trozos).
-- Cambios en `Obstacle`:
-  - El constructor tiene parámetros opcionales: `size`, `center`, `side_speed` e `image_name`. Si no se pasan, el meteorito aparece al azar como antes; si se pasan, se crea un trozo en ese punto.
-  - Guarda su `size` y su `side_speed`. `move()` también suma `side_speed` al centro horizontal (`center_x`), así los trozos se separan.
-  - Nuevo método `split()`: si el meteorito mide `METEOR_SPLIT_MIN_SIZE` o más, devuelve una lista con dos trozos de la mitad de tamaño, uno hacia la izquierda (velocidad negativa) y otro hacia la derecha. Si es pequeño, devuelve una lista vacía.
-  - `is_off_screen()` también comprueba los lados, porque los trozos pueden salir por ahí.
-- En `main.py`, al destruir un meteorito se añaden sus trozos a la lista con `obstacles.extend(hit_obstacle.split())`.
+Si le disparas a un meteorito grande, se parte en dos trozos más pequeños que salen uno hacia cada lado. Si el meteorito ya es pequeño, se destruye y ya está.
 
 ### Reto 22 — Naves enemigas que disparan
 
-Cada 7 segundos aparece una nave enemiga (como mucho 3 a la vez). Baja hasta una altura al azar, patrulla de lado a lado rebotando en los bordes y dispara láseres rojos hacia abajo. Si un láser enemigo o la propia nave tocan a un jugador, este pierde una vida. Cada nave aguanta 2 disparos y al destruirla se ganan **15 puntos**.
-
-- Nuevas constantes en `config.py`: imágenes y tamaño (`ENEMY_IMAGES`, `ENEMY_WIDTH`), movimiento (`ENEMY_SPEED`, `ENEMY_MIN_Y`, `ENEMY_MAX_Y`), resistencia (`ENEMY_LIVES`), aparición (`ENEMY_SPAWN_DELAY`, `ENEMY_MAX_COUNT`), disparo (`ENEMY_SHOOT_DELAY`, `ENEMY_BULLET_IMAGE`, `ENEMY_BULLET_SPEED`) y puntos (`ENEMY_POINTS`).
-- Nueva clase `Enemy` en `enemy.py`:
-  - Al crearse elige una imagen al azar, una altura de patrulla (`target_y`) y un sentido de movimiento.
-  - `move()`: mientras no llega a su altura, baja; después se mueve de lado y cambia de sentido al tocar un borde.
-  - `shoot(now)`: igual que el jugador, solo dispara si ha pasado `ENEMY_SHOOT_DELAY`. Reutiliza la clase `Bullet` del Reto 18 con velocidad positiva (hacia abajo) y el láser rojo. El primer disparo se retrasa un tiempo al azar para que las naves no disparen todas a la vez.
-  - `take_hit()`: resta una vida y devuelve `True` cuando la nave queda destruida.
-- En `main.py`:
-  - Nuevas listas `enemies` y `enemy_bullets`, y el temporizador `last_enemy_spawn_time`. Todo se vacía al reiniciar.
-  - Los disparos del jugador comprueban primero los meteoritos y, si no tocan ninguno, las naves enemigas.
-  - Todos los choques usan `precise_collision()` (Reto 20) y el daño suena con `DAMAGE_SOUND` (Reto 19).
+Cada cierto tiempo sale una nave enemiga. Baja un poco, se mueve de un lado a otro y te dispara. Si te da un disparo o chocas con la nave, pierdes una vida. Cada nave aguanta 2 disparos y, si la destruyes, te dan 15 puntos. Las naves enemigas están en `enemy.py`.
 
 ### Reto 23 — Fondo en movimiento
 
-El fondo del Reto 17 baja poco a poco mientras se juega, y da la sensación de que la nave avanza por el espacio. Se para en la pausa y en el Game Over.
+El fondo ahora baja poco a poco y parece que la nave va avanzando. Cuando el juego está en pausa o has perdido, el fondo se para.
 
-- Nueva constante `BACKGROUND_SCROLL_SPEED` en `config.py` (1 píxel por fotograma).
-- Cambios en `Background`:
-  - Nuevo atributo `offset`: cuántos píxeles ha bajado el fondo.
-  - Nuevo método `update()`: suma `BACKGROUND_SCROLL_SPEED` a `offset` y usa `% tile_height` para volver a 0 al llegar al alto de una baldosa. Como la imagen se repite, ese salto no se nota y el movimiento parece infinito.
-  - `draw()` empieza a dibujar las filas en `offset - tile_height`, una baldosa por encima de la ventana, para que arriba nunca quede un hueco vacío.
-- En `main.py` se llama a `background.update()` dentro del bloque que solo se ejecuta mientras se juega.
+### Reto 24 — 4 niveles
 
-### Reto 24 — Cuatro niveles
+He hecho 4 niveles. Cada uno tiene un fondo distinto y es más difícil que el anterior: salen más meteoritos, caen más rápido y las naves enemigas salen antes y disparan más. Los ajustes de cada nivel están en una lista en `config.py`, así que es fácil cambiarlos.
 
-El juego tiene **4 niveles**. Cada uno tiene su propio fondo y es más difícil que el anterior: los meteoritos salen más a menudo y caen más rápido, y las naves enemigas aparecen antes y disparan más.
+### Reto 25 — Pasar el nivel aguantando 1:30
 
-| Nivel   | Fondo            | Meteoritos cada | Velocidad meteoritos | Naves enemigas cada | Disparo enemigo cada |
-|---------|------------------|-----------------|----------------------|---------------------|----------------------|
-| Level 1 | `blue.png`       | 600 ms          | 2 – 5                | 12 s                | 2,5 s                |
-| Level 2 | `purple.png`     | 500 ms          | 2 – 6                | 9 s                 | 2 s                  |
-| Level 3 | `darkPurple.png` | 400 ms          | 3 – 7                | 7 s                 | 1,6 s                |
-| Level 4 | `black.png`      | 300 ms          | 3 – 8                | 5 s                 | 1,2 s                |
+Si aguantas 1 minuto y 30 segundos sin perder todas las vidas, pasas el nivel y sale "LEVEL COMPLETE!". Arriba se ve el tiempo que te falta. Al terminar también te pide el nombre para guardar la puntuación.
 
-- Nueva constante `LEVELS` en `config.py`: una lista con un diccionario por nivel. Cada diccionario guarda el nombre, el fondo y los valores de dificultad de la tabla. Para cambiar un nivel solo hay que tocar esta lista.
-- En `main.py`:
-  - `current_level` guarda qué nivel se juega (0 es el nivel 1, porque las listas empiezan en 0) y `level` guarda su diccionario.
-  - Al empezar la partida se crea el `Background` con el fondo del nivel.
-  - La dificultad progresiva del Reto 7 parte ahora del `spawn_delay` del nivel en lugar de `SPAWN_OBSTACLE_DELAY`.
-  - El nombre del nivel se muestra arriba a la derecha.
-- `Obstacle` recibe `speed_range` (velocidad mínima y máxima del nivel) y se lo pasa a sus trozos (Reto 21).
-- `Enemy` recibe `shoot_delay`, el tiempo entre disparos del nivel.
+### Reto 26 — Menú para elegir nivel
 
-### Reto 25 — Terminar un nivel aguantando 1:30
-
-Si los jugadores aguantan **1 minuto y 30 segundos** sin quedarse sin vidas, el nivel se termina: la partida se para, suena un sonido, aparece **LEVEL COMPLETE!** en verde y se pide el nombre para guardar la puntuación, igual que en el Game Over.
-
-- Nuevas constantes en `config.py`: `LEVEL_DURATION` (90000 ms) y `LEVEL_COMPLETE_SOUND` (`sfx_shieldUp.ogg`).
-- En `main.py`:
-  - Nueva variable `level_complete`, que distingue si la partida ha terminado por superar el nivel o por perder.
-  - Se usa el reloj de partida `game_time`, que no avanza en pausa. Cuando llega a `LEVEL_DURATION` y queda algún jugador vivo, se ponen `game_over` y `level_complete` a `True`. Así se reutiliza todo lo del Game Over: se para el juego, se pide el nombre y se reinicia con R.
-  - El marcador muestra el tiempo que falta en formato minutos:segundos (`seconds_left // 60` son los minutos y `seconds_left % 60` los segundos; `:02d` escribe siempre dos cifras, por ejemplo `1:05`).
-  - Al superar un nivel, la siguiente partida se juega en el nivel siguiente.
-
-### Reto 26 — Menú inicial para elegir nivel
-
-Después de elegir el número de jugadores aparece un menú con los 4 niveles. Se elige uno con las teclas **1 a 4**. Al pulsar R tras terminar una partida se vuelve a la pantalla de jugadores y, después, a este menú.
-
-- En `main.py`:
-  - Nueva variable `selecting_level`, que vale `True` mientras se muestra el menú. Funciona igual que `selecting_players` del Reto 10: mientras es `True`, el juego no avanza y solo se dibuja el menú.
-  - Al pulsar 1 o 2 en la pantalla de jugadores, en vez de empezar la partida se pasa al menú de niveles.
-  - En el menú se acepta la tecla de cualquier nivel que exista. La lista de teclas válidas se crea con `range(1, len(LEVELS) + 1)`, así funcionaría igual si se añadieran más niveles en `config.py`.
-  - Al elegir nivel se guarda en `current_level` (tecla − 1, porque las listas empiezan en 0), se carga su fondo y se ponen a cero los temporizadores de la partida.
-  - El menú se dibuja recorriendo `LEVELS` con `enumerate(..., start=1)`, que da el número de cada opción.
+Después de elegir cuántos jugadores sois, sale un menú con los 4 niveles y eliges uno con las teclas 1 a 4.
 
 ### Reto 27 — Desbloquear niveles
 
-Al principio solo se puede jugar el **nivel 1**. Cada vez que se termina un nivel (Reto 25) se desbloquea el siguiente. En el menú del Reto 26, los niveles bloqueados salen en gris con el aviso `(locked)` y sus teclas no hacen nada. El progreso se guarda en el archivo `progress.txt`, así que se conserva aunque se cierre el juego.
+Al principio solo puedes jugar el nivel 1. Cuando pasas un nivel, se desbloquea el siguiente. En el menú, los niveles bloqueados salen en gris y no se pueden elegir.
 
-- Nueva constante `PROGRESS_FILE` en `config.py` (`progress.txt`).
-- Nuevo módulo `progress.py`, parecido a `scores.py` (Reto 13):
-  - `load_unlocked_level()` lee el número guardado en el archivo. Si el archivo no existe o está estropeado, devuelve 1. Si alguien escribe un número fuera de rango, lo deja entre 1 y el número de niveles.
-  - `save_unlocked_level(level_number)` escribe ese número en el archivo.
-- En `main.py`:
-  - `unlocked_level` guarda el nivel más alto desbloqueado; se lee del archivo al arrancar el juego.
-  - En el menú solo se aceptan las teclas de `1` a `unlocked_level`.
-  - Al terminar un nivel, si el siguiente estaba bloqueado (y existe), se desbloquea y se guarda en el archivo.
-- `progress.txt` se añade a `.gitignore`, igual que `scores.txt`, porque es el progreso de cada ordenador. Para volver a empezar de cero basta con borrar ese archivo.
+El nivel desbloqueado se guarda en el archivo `progress.txt`, así no se pierde al cerrar el juego. Si lo borras, vuelves a empezar desde el nivel 1.
