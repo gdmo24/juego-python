@@ -2,6 +2,7 @@
 import pygame
 from config import *
 from assets import load_image
+from bullet import Bullet
 
 
 
@@ -21,6 +22,7 @@ class Player:
         self.shield_until = 0  # Tiempo de partida (ms) hasta el que el escudo protege al jugador
         self.speed_boost = 0  # Velocidad extra del power-up de velocidad
         self.speed_boost_until = 0  # Tiempo de partida (ms) en el que termina el aumento de velocidad
+        self.last_shot_time = -SHOOT_COOLDOWN  # Reto 18: momento del último disparo (así puede disparar nada más empezar)
 
     def moveArrows(self):
         """Actualiza la posición del jugador según las flechas del teclado"""
@@ -51,6 +53,13 @@ class Player:
             self.rect.y += self.current_speed()
 
         self.keep_inside_screen()
+
+    def shoot(self, now):
+        """Reto 18: crea un disparo desde la punta de la nave si ha pasado el tiempo de espera. Si no, devuelve None"""
+        if now - self.last_shot_time < SHOOT_COOLDOWN:
+            return None  # Todavía no puede volver a disparar
+        self.last_shot_time = now
+        return Bullet(self.rect.centerx, self.rect.top, BULLET_SPEED)
 
     def reset_position(self):
         """Devuelve al jugador a su posición inicial"""

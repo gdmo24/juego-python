@@ -23,6 +23,7 @@ active_players = []  # Jugadores que participan en la partida actual
 
 obstacles = [] # Lista para guardar los obstáculos
 powerups = []  # Lista para guardar los power-ups que caen por la pantalla
+bullets = []  # Reto 18: disparos de los jugadores
 
 # Reloj de partida: milisegundos de juego real. Solo avanza mientras se juega,
 # así que las pausas, los menús y la pantalla de game over no cuentan para ningún temporizador.
@@ -87,6 +88,7 @@ while running:
             score = 0
             obstacles = []
             powerups = []
+            bullets = []
             for each_player in (player, player2):
                 each_player.reset_position()
                 each_player.reset_lives()
@@ -146,6 +148,34 @@ while running:
                 if alive_player.rect.colliderect(obstacle.rect):
                     alive_player.take_hit(game_time)
 
+        # Reto 18: cada jugador vivo dispara mientras mantiene pulsada su tecla de disparo
+        keys = pygame.key.get_pressed()
+        shooters = [(player, pygame.K_SPACE)]  # El jugador 1 dispara con ESPACIO
+        if num_players == 2:
+            shooters.append((player2, pygame.K_LSHIFT))  # El jugador 2 dispara con SHIFT izquierdo
+        for shooter, shoot_key in shooters:
+            if shooter.is_alive() and keys[shoot_key]:
+                new_bullet = shooter.shoot(game_time)
+                if new_bullet:
+                    bullets.append(new_bullet)
+
+        # Reto 18: mueve los disparos y destruye el meteorito que toquen (puntos extra)
+        remaining_bullets = []
+        for bullet in bullets:
+            bullet.move()
+            hit_obstacle = None
+            for obstacle in obstacles:
+                if bullet.rect.colliderect(obstacle.rect):
+                    hit_obstacle = obstacle
+                    break
+            if hit_obstacle:
+                obstacles.remove(hit_obstacle)  # El meteorito destruido desaparece
+                score += METEOR_POINTS
+                high_score = max(high_score, score)
+            elif not bullet.is_off_screen():
+                remaining_bullets.append(bullet)  # El disparo sigue su camino
+        bullets = remaining_bullets
+
         # La partida termina cuando todos los jugadores activos se quedan sin vidas
         if not any(p.is_alive() for p in active_players):
             game_over = True
@@ -200,6 +230,9 @@ while running:
 
     for powerup in powerups:
         powerup.draw(screen, small_font)  # Dibuja cada power-up
+
+    for bullet in bullets:
+        bullet.draw(screen)  # Reto 18: dibuja cada disparo
 
     # Muestra la puntuación
 

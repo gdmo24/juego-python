@@ -15,6 +15,12 @@ INVULNERABILITY_TIME = 2000  # Milisegundos de invulnerabilidad tras recibir un 
 BLINK_INTERVAL = 100  # Milisegundos entre parpadeos mientras es invulnerable
 PLAYER_MAX_LIVES = 5  # Las vidas nunca superan este valor con los power-ups
 
+# Disparos del jugador (Reto 18)
+BULLET_IMAGE = "laserBlue01.png"  # Imagen del láser del jugador
+BULLET_SPEED = -10  # Píxeles por fotograma (negativo = hacia arriba)
+SHOOT_COOLDOWN = 300  # Milisegundos mínimos entre dos disparos del mismo jugador
+METEOR_POINTS = 5  # Puntos extra por destruir un meteorito
+
 # Power-ups
 POWERUP_SPAWN_DELAY = 8000  # Milisegundos de partida entre power-ups
 POWERUP_SIZE = 30  # Diámetro del power-up en píxeles

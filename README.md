@@ -259,3 +259,20 @@ El fondo negro se sustituye por una imagen del espacio.
   - Carga la imagen con `load_image()` (Reto 14). La imagen es pequeña (256×256), así que se repite en mosaico.
   - `draw()` recorre la ventana con dos bucles `for` (columnas y filas) y dibuja la imagen en cada hueco con `blit()` hasta cubrirla entera.
 - En `main.py`, `screen.fill(BACKGROUND_COLOR)` se cambia por `background.draw(screen)`, así el fondo se ve en todas las pantallas.
+
+### Reto 18 — Disparar y destruir meteoritos
+
+Los jugadores pueden disparar láseres. Si un láser toca un meteorito, el meteorito se destruye y se ganan **5 puntos extra**.
+
+| Jugador   | Tecla de disparo |
+|-----------|------------------|
+| Jugador 1 | ESPACIO          |
+| Jugador 2 | SHIFT izquierdo  |
+
+- Nuevas constantes en `config.py`: `BULLET_IMAGE` (`laserBlue01.png`), `BULLET_SPEED` (−10, negativo porque sube), `SHOOT_COOLDOWN` (300 ms entre disparos) y `METEOR_POINTS` (5).
+- Nueva clase `Bullet` en `bullet.py`: un disparo con imagen que se mueve en vertical con `move()` y sabe si ha salido de la pantalla con `is_off_screen()`. Sirve para disparos que suben o que bajan según el signo de `speed`.
+- Nuevo método `Player.shoot(now)`: crea un `Bullet` en la punta de la nave (`rect.centerx`, `rect.top`). Guarda en `last_shot_time` cuándo disparó y no deja volver a disparar hasta que pasen `SHOOT_COOLDOWN` ms; así, manteniendo la tecla pulsada, se dispara a ráfagas sin llenar la pantalla.
+- En `main.py`:
+  - La lista `bullets` guarda los disparos en pantalla (se vacía al reiniciar).
+  - Cada fotograma se mira con `pygame.key.get_pressed()` si la tecla de disparo está pulsada.
+  - Cada disparo se mueve y se comprueba con `colliderect()` si toca algún meteorito. Si lo toca, se quitan los dos y se suman `METEOR_POINTS`; si sale de la pantalla, se borra.
