@@ -62,6 +62,10 @@ class Player:
         self.last_shot_time = now
         return Bullet(self.rect.centerx, self.rect.top, BULLET_SPEED)
 
+    def reset_shot_timer(self):
+        """Allow shooting right away; needed because the game clock goes back to zero on restart"""
+        self.last_shot_time = -SHOOT_COOLDOWN
+
     def reset_position(self):
         """Move the player back to their starting position"""
         self.rect.topleft = self.start_position

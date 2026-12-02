@@ -130,6 +130,7 @@ while running:
                 each_player.reset_position()
                 each_player.reset_lives()
                 each_player.reset_effects()
+                each_player.reset_shot_timer()  # Otherwise the old shot time blocks shooting after the clock reset
             player.reset_speed()
             survival_time = 0
             game_over = False
